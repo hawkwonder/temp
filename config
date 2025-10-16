@@ -1,0 +1,7899 @@
+# << Example configuration >>
+# lastchance:    <-- Enchantment name
+#  display: "%group-color%✥ Last Chance"    <-- Display in item lore
+#  description: "Has a chance to heal when on low hearts"    <-- Enchantment Description
+#  applies-to: "Chestplate"    <-- What applies to (display purposes)
+#  type: "DEFENSE"    <-- Enchantment type (controls when enchantment activates)
+#  group: "COMMON"    <-- Enchantment group (For enchanter and right-click random books)
+#  settings:
+#    required-enchants:
+#      - "springs:1" # Can require specific level
+#      - "gears"
+#    not-applyable-with:
+#      - "frozen"
+#  applies:    <-- List of items that it applies
+#    - ALL_CHESTPLATE    <-- Item(s) list
+#  levels:    < -- All Levels are under here
+#    1:     <-- Level indicator
+#      chance: 30    <-- Chance for enchantment to activate
+#      conditions: "%victim health% > 5 : %stop%"    <-- Condition (read more about it at Conditions)
+#      description: "Has the lowest chance to heal when on low hearts"    <-- Per level description (different description for each level - optional)
+#      effects:    <-- All enchantment effects
+#        - "ADD_HEALTH:2 %victim%"    <-- Effect(s) list
+
+#  Display (String) (No spaces or enchantment will break)
+#    Determines how will enchantment look in item lore
+
+#  Applies-to (String)
+#    Display used in Custom Enchantment books for %description% variable
+
+#  Group (Setting)
+#    INFO: Create enchantment groups in config.yml under enchanter configuration.
+#   Enchantment groups are used for enchanter, to sell specific type books. You can group them
+#   and add a group-wide color, then obtain it with variable %group-color%✥  (shown in example enchantments below).
+
+#  Enchantment Types List: https://ae.advancedplugins.net/enchantments/creating-enchantments/type-list
+
+#  Applies (Material)
+#    Determines which items will have the effects
+#    The Latest Materials list: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
+#    NOTICE: You can use "LEATHER_ARMOR, IRON_ARMOR, CHAIN_ARMOR, GOLD_ARMOR or DIAMOND_ARMOR" to
+#    instantly add availability for all specific armor type pieces.
+#    Use "ALL_ARMOR" to add all armor pieces.
+#    Use "ALL_HELMET" to add all helmets.
+#    Use "ALL_CHESTPLATE" to add all chestplates.
+#    Use "ALL_BOOTS" to add all boots.
+#    Use "ALL_SWORD" to add all swords.
+#    Use "ALL_PICKAXE" to add all pickaxes.
+#    Use "ALL_AXE" to add all axes.
+#    Use "ALL_EDIBLE" to add all foods.
+#    And so on, but make sure to use non-plural names of items!
+
+#  Levels (Numbers)
+#    Effects for each level, use as display in examples.
+
+#  Enchantment Effect List: https://ae.advancedplugins.net/enchantments/creating-enchantments/effect-list
+
+#        # You can use tags <random word>word1,word2,word3</random word>, it will get a random word from listed words.
+#        # You can use tags <random number>x-y</random number> while x < y, it will generate a random number between two given integers.
+#        # e.g.: "STEAL_MONEY:<random number>10000-50000</random number>"
+#        # Use <chance>x</chance> to set per-effect chance, x being a chance percentage.
+#        # e.g.: "POTION:SPEED:1:100 %attacker% <chance>25</chance>"
+
+#        # You also may use %victim% or %attacker% flag to give effects to different players (in ATTACK, BOW, DEATH, KILL_PLAYER and DEFENSE types).
+#        # Example usage: - "POTION:POISON:1:50 %attacker%', this will give Level 2 POISON potion effect to the player who attacked.
+#        # If none is provided, effects will be given to the player who had custom enchanted item.
+#        # You can add %combo% instead of numbers, to use number of combo's player has (eg. to limit combo number: "%combo% > 0 && %combo% < 5 : %continue%')
+#        # You can add %damage% instead of numbers, to use number of damage has been done (for ATTACK and DEFENSE)
+
+#  Area of effect: https://ae.advancedplugins.net/enchantments/radius-of-effect-enchantments
+#  Conditions:  https://ae.advancedplugins.net/enchantments/enchantment-conditions
+
+# Settings for enchantments
+# *** This is not a required configuration section and each enchantment doesn't need to have it ***
+#  settings:
+#    required-enchants:
+#      - "springs"
+#    not-applyable-with:
+#      - "frozen"
+#    removeable: false # Makes enchantment non-removeable with blackscrolls
+#    disable-in-enchanter: true # Players can no longer obtain enchantment from Enchanter
+autoreel:
+  display: '%group-color%✥ Auto Reel'
+  description: "ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ ʀᴇᴇʟꜱ ɪɴ ᴛʜᴇ ꜰɪꜱʜɪɴɢ ʀᴏᴅ ᴡʜᴇɴ ɪᴛ ɢᴇᴛꜱ ᴀ ʙɪᴛᴇ."
+  applies-to: Fishing Rod
+  type: BITE_HOOK
+  group: ULTIMATE
+  settings:
+    showActionBar: true
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 25
+      effects:
+        - AUTO_REEL
+    '2':
+      chance: 50
+      effects:
+        - AUTO_REEL
+    '3':
+      chance: 75
+      effects:
+        - AUTO_REEL
+    '4':
+      effects:
+        - AUTO_REEL
+gemify:
+  display: '%group-color%✥ Gemify'
+  description: ᴄʜᴀɴᴄᴇ ꜰᴏʀ ᴀɴ ᴏʀᴇ ʙʟᴏᴄᴋ ᴛᴏ ᴛᴜʀɴ ɪɴᴛᴏ ɪᴛ'ꜱ ʙʟᴏᴄᴋ
+  applies-to: Pickaxe
+  type: MINING
+  group: FABLED
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      chance: 3
+      cooldown: 5
+      effects:
+        - PARTICLE:GLOW:30:0.5 @Block
+        - PLAY_SOUND:ENTITY_PLAYER_LEVELUP @Self
+        - 'SET_BLOCK:GOLD_BLOCK @Block <condition>%block type% contains GOLD_ORE : %allow%</condition>'
+        - 'SET_BLOCK:IRON_BLOCK @Block <condition>%block type% contains IRON_ORE : %allow%</condition>'
+        - 'SET_BLOCK:COAL_BLOCK @Block <condition>%block type% contains COAL_ORE : %allow%</condition>'
+        - 'SET_BLOCK:EMERALD_BLOCK @Block <condition>%block type% contains EMERALD_ORE : %allow%</condition>'
+        - 'SET_BLOCK:COPPER_BLOCK @Block <condition>%block type% contains copper_ore : %allow%</condition>'
+        - 'SET_BLOCK:REDSTONE_BLOCK @Block <condition>%block type% contains redstone_ore : %allow%</condition>'
+        - 'SET_BLOCK:LAPIS_BLOCK @Block <condition>%block type% contains lapis_ore : %allow%</condition>'
+        - 'SET_BLOCK:DIAMOND_BLOCK @Block <condition>%block type% contains diamond_ore : %allow%</condition>'
+planter:
+  display: '%group-color%✥ Planter'
+  description: |-
+    ᴘʟᴀɴᴛ ꜱᴇᴇᴅꜱ ɪɴ ᴀ 3x3 ᴀʀᴇᴀ
+    ʙʏ ꜱʜɪꜰᴛ+ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ.
+  applies-to: Hoes
+  type: RIGHT_CLICK
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 3
+      effects:
+        - PLANT_SEEDS:1
+    '2':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 2
+      effects:
+        - PLANT_SEEDS:1
+    '3':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      effects:
+        - PLANT_SEEDS:1
+potatoplanter:
+  display: '%group-color%✥ Potato Planter'
+  description: |-
+    ᴘʟᴀɴᴛ ᴘᴏᴛᴀᴛᴏᴇꜱ ɪɴ ᴀ 3x3 ᴀʀᴇᴀ
+    ʙʏ ꜱʜɪꜰᴛ+ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ.
+  applies-to: Hoes
+  type: RIGHT_CLICK
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 3
+      effects:
+        - PLANT_SEEDS:1:POTATO
+    '2':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 2
+      effects:
+        - PLANT_SEEDS:1:POTATO
+    '3':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      effects:
+        - PLANT_SEEDS:1:POTATO
+carrotplanter:
+  display: '%group-color%✥ Carrot Planter'
+  description: |-
+    ᴘʟᴀɴᴛ ᴄᴀʀʀᴏᴛꜱ ɪɴ ᴀ 3x3 ᴀʀᴇᴀ
+    ʙʏ ꜱʜɪꜰᴛ+ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ.
+  applies-to: Hoes
+  type: RIGHT_CLICK
+  group: ULTIMATE
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 3
+      effects:
+        - PLANT_SEEDS:1:CARROT
+    '2':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 2
+      effects:
+        - PLANT_SEEDS:1:CARROT
+    '3':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      effects:
+        - PLANT_SEEDS:2:CARROT
+replanter:
+  display: '%group-color%✥ Replanter'
+  description: ʀᴇᴘʟᴀɴᴛꜱ ᴄʀᴏᴘꜱ ᴡʜᴇɴ ʏᴏᴜ ʙʀᴇᴀᴋ ᴛʜᴇᴍ.
+  applies-to: Hoes
+  type: MINING
+  group: UNIQUE
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+strike:
+  display: '%group-color%✥ Strike'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴛʀɪᴋᴇ ʟɪɢʜᴛɴɪɴɢ
+    ᴀᴛ ᴛʜᴇ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Swords, Bow, Crossbow, Trident
+  type: ATTACK;ATTACK_MOB;SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 24
+      cooldown: 3
+      effects:
+        - LIGHTNING @Victim
+    '2':
+      chance: 32
+      cooldown: 3
+      effects:
+        - LIGHTNING @Victim
+    '3':
+      chance: 40
+      cooldown: 4
+      effects:
+        - LIGHTNING @Victim
+impact:
+  display: '%group-color%✥ Impact'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴏᴜʙʟᴇ ᴅᴇᴀʟᴛ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Trident
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 5
+      cooldown: 3
+      effects:
+        - DOUBLE_DAMAGE @Victim
+    '2':
+      chance: 8
+      cooldown: 3
+      effects:
+        - DOUBLE_DAMAGE @Victim
+    '3':
+      chance: 11
+      cooldown: 5
+      effects:
+        - DOUBLE_DAMAGE @Victim
+    '4':
+      chance: 14
+      cooldown: 6
+      effects:
+        - DOUBLE_DAMAGE @Victim
+twinge:
+  display: '%group-color%✥ Twinge'
+  description: |-
+    ᴍᴀᴋᴇ ʏᴏᴜʀ ᴇɴᴇᴍʏ ʙʟᴇᴇᴅ, ɪꜰ
+    ʜɪᴛ ᴜꜱɪɴɢ ᴍᴇʟᴇᴇ ᴀᴛᴛᴀᴄᴋ.
+  applies-to: Trident
+  type: ATTACK
+  group: LEGENDARY
+  settings:
+    showActionBar: true
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 5
+      cooldown: 3
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4You're bleeding! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '2':
+      chance: 8
+      cooldown: 3
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4You're bleeding! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '3':
+      chance: 11
+      cooldown: 5
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4You're bleeding! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '4':
+      chance: 14
+      cooldown: 6
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4You're bleeding! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+jellylegs:
+  display: '%group-color%✥ Jelly Legs'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɴᴇɢᴀᴛᴇ ꜰᴀʟʟ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Boots
+  type: FALL_DAMAGE
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 40
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 80
+      effects:
+        - CANCEL_EVENT
+    '3':
+      effects:
+        - CANCEL_EVENT
+wings:
+  display: '%group-color%✥ Wings'
+  description: ᴀʟʟᴏᴡꜱ ꜰʟʏɪɴɢ ᴡʜᴇɴ ᴡᴏʀɴ.
+  applies-to: Boots
+  type: EFFECT_STATIC
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - FLY
+aquatic:
+  display: '%group-color%✥ Aquatic'
+  description: ʙʀᴇᴀᴛʜᴇ ᴜɴᴅᴇʀᴡᴀᴛᴇʀ.
+  applies-to: Helmets
+  type: EFFECT_STATIC
+  group: SIMPLE
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      effects:
+        - POTION:WATER_BREATHING:0
+smelting:
+  display: '%group-color%✥ Smelting'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴍᴇʟᴛ ᴍɪɴᴇᴅ ʙʟᴏᴄᴋꜱ.
+  applies-to: Pickaxes
+  type: MINING
+  group: SIMPLE
+  applies:
+    - ALL_PICKAXE
+    - ALL_SHOVEL
+  levels:
+    '1':
+      chance: 33
+      effects:
+        - SMELT
+    '2':
+      chance: 66
+      effects:
+        - SMELT
+    '3':
+      chance: 100
+      effects:
+        - SMELT
+experience:
+  display: '%group-color%✥ Experience'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴇᴛ ᴍᴏʀᴇ ᴇxᴘᴇʀɪᴇɴᴄᴇ ꜰʀᴏᴍ ᴏʀᴇꜱ.
+  applies-to: Tools
+  type: MINING
+  group: SIMPLE
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 1
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-5</random number> @Block
+    '2':
+      chance: 30
+      cooldown: 2
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-5</random number>
+    '3':
+      chance: 45
+      cooldown: 3
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-5</random number> @Block
+    '4':
+      chance: 60
+      cooldown: 4
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-5</random number> @Block
+    '5':
+      chance: 75
+      cooldown: 5
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-5</random number> @Block
+hasten:
+  display: '%group-color%✥ Hasten'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴀɪɴ ʜᴀꜱᴛᴇ ᴀꜰᴛᴇʀ ʙʀᴇᴀᴋɪɴɢ ʙʟᴏᴄᴋꜱ.
+  applies-to: Tools
+  type: MINING
+  group: SIMPLE
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 3
+      effects:
+        - POTION:FAST_DIGGING:0:40
+    '2':
+      chance: 25
+      cooldown: 3
+      effects:
+        - POTION:FAST_DIGGING:1:60
+    '3':
+      chance: 45
+      cooldown: 3
+      effects:
+        - POTION:FAST_DIGGING:2:80
+haste:
+  display: '%group-color%✥ Haste'
+  description: ᴀʟʟᴏᴡꜱ ʏᴏᴜ ᴛᴏ ꜱᴡɪɴɢ ʏᴏᴜʀ ᴛᴏᴏʟꜱ ꜰᴀꜱᴛᴇʀ.
+  applies-to: Tools
+  type: HELD
+  group: FABLED
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      effects:
+        - POTION:FAST_DIGGING:0
+    '2':
+      effects:
+        - POTION:FAST_DIGGING:1
+    '3':
+      effects:
+        - POTION:FAST_DIGGING:2
+rebreather:
+  display: '%group-color%✥ Rebreather'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇɢᴀɪɴ ᴀɪʀ
+    ᴡʜᴇɴ ᴍɪɴɪɴɢ ᴜɴᴅᴇʀ ᴡᴀᴛᴇʀ.
+  applies-to: Pickaxe
+  type: MINING
+  group: SIMPLE
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      cooldown: 3
+      chance: 30
+      effects:
+        - AIR
+    '2':
+      cooldown: 3
+      chance: 60
+      effects:
+        - AIR
+glowing:
+  display: '%group-color%✥ Glowing'
+  description: ɢɪᴠᴇꜱ ᴘᴇʀᴍᴀɴᴇɴᴛ ɴɪɢʜᴛ ᴠɪꜱɪᴏɴ.
+  applies-to: Helmet
+  type: EFFECT_STATIC
+  group: SIMPLE
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      effects:
+        - POTION:NIGHT_VISION:0
+decapitation:
+  display: '%group-color%✥ Decapitation'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʜᴀᴠᴇ ᴏᴘᴘᴏɴᴇɴᴛꜱ
+    ʜᴇᴀᴅ ᴅʀᴏᴘ ᴏɴ ᴅᴇᴀᴛʜ.
+  applies-to: Swords, Axes
+  type: KILL_PLAYER
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 10
+      effects:
+        - DROP_HEAD @Victim
+    '2':
+      chance: 10
+      cooldown: 10
+      effects:
+        - DROP_HEAD @Victim
+    '3':
+      chance: 15
+      cooldown: 10
+      effects:
+        - DROP_HEAD @Victim
+forcefield:
+  display: '%group-color%✥ Forcefield'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ᴘᴜꜱʜ ᴀᴡᴀʏ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      cooldown: 12
+      effects:
+        - PULL_AWAY:1.0 @Victim
+    '2':
+      chance: 36
+      cooldown: 12
+      effects:
+        - PULL_AWAY:1.5 @Victim
+    '3':
+      chance: 42
+      cooldown: 12
+      effects:
+        - PULL_AWAY:2.0 @Victim
+    '4':
+      chance: 48
+      cooldown: 13
+      effects:
+        - PULL_AWAY:2.5 @Victim
+    '5':
+      chance: 54
+      cooldown: 13
+      effects:
+        - PULL_AWAY:3.0 @Victim
+epicness:
+  display: '%group-color%✥ Epicness'
+  description: ɢɪᴠᴇꜱ ᴘᴀʀᴛɪᴄʟᴇꜱ ᴀɴᴅ ꜱᴏᴜɴᴅ ᴇꜰꜰᴇᴄᴛꜱ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 20
+      cooldown: 3
+      effects:
+        - PARTICLE:SMOKE_LARGE:50:1 @Victim
+        - PLAY_SOUND:ENTITY_GHAST_SCREAM
+    '2':
+      chance: 40
+      cooldown: 3
+      effects:
+        - PARTICLE:SMOKE_LARGE:50:1 @Victim
+        - PLAY_SOUND:ENTITY_GHAST_SCREAM
+    '3':
+      chance: 60
+      cooldown: 3
+      effects:
+        - PARTICLE:SMOKE_LARGE:50:1 @Victim
+        - PLAY_SOUND:ENTITY_GHAST_SCREAM
+famine:
+  display: '%group-color%✥ Famine'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ ᴛʜᴇ ʜᴜɴɢᴇʀ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Weapons
+  type: ATTACK
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 12
+      cooldown: 8
+      effects:
+        - POTION:HUNGER:0:80 @Victim
+    '2':
+      chance: 15
+      cooldown: 8
+      effects:
+        - POTION:HUNGER:0:120 @Victim
+    '3':
+      chance: 18
+      cooldown: 8
+      effects:
+        - POTION:HUNGER:1:80 @Victim
+    '4':
+      chance: 22
+      cooldown: 8
+      effects:
+        - POTION:HUNGER:1:120 @Victim
+berserk:
+  display: '%group-color%✥ Berserk'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ꜱᴛʀᴇɴɢᴛʜ
+    ᴀɴᴅ ᴍɪɴɪɴɢ ꜰᴀᴛɪɢᴜᴇ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 4
+      cooldown: 8
+      effects:
+        - POTION:SLOW_DIGGING:0:60 @Attacker
+        - POTION:INCREASE_DAMAGE:0:60 @Attacker
+    '2':
+      chance: 8
+      cooldown: 7
+      effects:
+        - POTION:SLOW_DIGGING:0:80 @Attacker
+        - POTION:INCREASE_DAMAGE:0:80 @Attacker
+    '3':
+      chance: 12
+      cooldown: 6
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+        - POTION:INCREASE_DAMAGE:0:100 @Attacker
+    '4':
+      chance: 16
+      cooldown: 5
+      effects:
+        - POTION:SLOW_DIGGING:1:80 @Attacker
+        - POTION:INCREASE_DAMAGE:1:80 @Attacker
+    '5':
+      chance: 20
+      cooldown: 4
+      effects:
+        - POTION:SLOW_DIGGING:1:100 @Attacker
+        - POTION:INCREASE_DAMAGE:1:100 @Attacker
+reflect:
+  display: '%group-color%✥ Reflect'
+  description: |-
+    ᴀʙꜱᴏʀʙ ᴇɴᴇᴍʏ ᴅᴀᴍᴀɢᴇ ᴀɴᴅ
+    ʀᴇꜰʟᴇᴄᴛ ɪᴛ ʙᴀᴄᴋ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 3
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+    '2':
+      chance: 4
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+    '3':
+      chance: 5
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+    '4':
+      chance: 6
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+    '5':
+      chance: 7
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+ward:
+  display: '%group-color%✥ Ward'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ᴀʙꜱᴏʀʙ ᴇɴᴇᴍʏ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 3
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 7
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+    '3':
+      chance: 11
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+    '4':
+      chance: 15
+      cooldown: 5
+      effects:
+        - CANCEL_EVENT
+explosive:
+  display: '%group-color%✥ Explosive'
+  description: ᴄʜᴀɴᴄᴇ ꜰᴏʀ ᴀʀʀᴏᴡꜱ ᴛᴏ ᴇxᴘʟᴏᴅᴇ.
+  applies-to: Bow
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 20
+      cooldown: 7
+      effects:
+        - TNT @Victim
+    '2':
+      chance: 30
+      cooldown: 8
+      effects:
+        - TNT @Victim
+    '3':
+      chance: 40
+      cooldown: 8
+      effects:
+        - TNT @Victim
+    '4':
+      chance: 50
+      cooldown: 8
+      effects:
+        - TNT @Victim
+    '5':
+      chance: 60
+      cooldown: 9
+      effects:
+        - TNT @Victim
+frenzy:
+  display: '%group-color%✥ Frenzy'
+  description: ᴄʜᴀɴᴄᴇ ꜰᴏʀ ᴀʀʀᴏᴡꜱ ᴛᴏ ᴇxᴘʟᴏᴅᴇ.
+  applies-to: Crossbow
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 20
+      cooldown: 7
+      effects:
+        - TNT @Victim
+    '2':
+      chance: 30
+      cooldown: 8
+      effects:
+        - TNT @Victim
+    '3':
+      chance: 40
+      cooldown: 8
+      effects:
+        - TNT @Victim
+    '4':
+      chance: 50
+      cooldown: 8
+      effects:
+        - TNT @Victim
+    '5':
+      chance: 60
+      cooldown: 9
+      effects:
+        - TNT @Victim
+featherweight:
+  display: '%group-color%✥ Featherweight'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴇᴛ ᴀ ʙᴜʀꜱᴛ ᴏꜰ ʜᴀꜱᴛᴇ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 35
+      cooldown: 2
+      effects:
+        - POTION:FAST_DIGGING:0:60
+    '2':
+      chance: 55
+      cooldown: 2
+      effects:
+        - POTION:FAST_DIGGING:1:80
+    '3':
+      chance: 75
+      cooldown: 2
+      effects:
+        - POTION:FAST_DIGGING:2:100
+sharpnesshook:
+  display: '%group-color%✥ Sharpness Hook'
+  description: ᴅᴇᴀʟ ᴅᴀᴍᴀɢᴇ ᴡɪᴛʜ ᴛʜᴇ ʜᴏᴏᴋ.
+  applies-to: Fishing Rod
+  type: HOOK_ENTITY
+  group: ULTIMATE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      effects:
+        - DO_HARM:2 @Victim
+    '2':
+      effects:
+        - DO_HARM:4 @Victim
+    '3':
+      effects:
+        - DO_HARM:6 @Victim
+    '4':
+      effects:
+        - DO_HARM:9 @Victim
+    '5':
+      effects:
+        - DO_HARM:12 @Victim
+    '6':
+      effects:
+        - DO_HARM:15 @Victim
+    '7':
+      effects:
+        - DO_HARM:19 @Victim
+    '8':
+      effects:
+        - DO_HARM:23 @Victim
+    '9':
+      effects:
+        - DO_HARM:27 @Victim
+poisonedhook:
+  display: '%group-color%✥ Poisoned Hook'
+  description: ᴘᴏɪꜱᴏɴꜱ ᴛʜᴇ ʜᴏᴏᴋ.
+  applies-to: Fishing Rod
+  type: HOOK_ENTITY
+  group: ELITE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 6
+      cooldown: 2
+      effects:
+        - POTION:POISON:0:80 @Victim
+    '2':
+      chance: 22
+      cooldown: 2
+      effects:
+        - POTION:POISON:0:120 @Victim
+    '3':
+      chance: 35
+      cooldown: 2
+      effects:
+        - POTION:POISON:1:80 @Victim
+firehook:
+  display: '%group-color%✥ Fire Hook'
+  description: ᴛʜᴇ ʜᴏᴏᴋ ɪꜱ ᴏɴ ꜰɪʀᴇ.
+  applies-to: Fishing Rod
+  type: HOOK_ENTITY
+  group: ELITE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 3
+      effects:
+        - BURN:40 @Victim
+    '2':
+      chance: 35
+      cooldown: 6
+      effects:
+        - BURN:40 @Victim
+    '3':
+      chance: 100
+      cooldown: 8
+      effects:
+        - BURN:40 @Victim
+molten:
+  display: '%group-color%✥ Molten'
+  description: ᴄʜᴀɴᴄᴇ ᴏꜰ ꜱᴇᴛᴛɪɴɢ ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋᴇʀ ᴀʙʟᴀᴢᴇ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 21
+      cooldown: 2
+      effects:
+        - BURN:2 @Attacker
+    '2':
+      chance: 32
+      cooldown: 2
+      effects:
+        - BURN:4 @Attacker
+    '3':
+      chance: 49
+      cooldown: 2
+      effects:
+        - BURN:6 @Attacker
+    '4':
+      chance: 63
+      cooldown: 2
+      effects:
+        - BURN:8 @Attacker
+ravenous:
+  display: '%group-color%✥ Ravenous'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇɢᴀɪɴ ʜᴜɴɢᴇʀ
+    ᴡʜɪʟᴇ ꜰɪɢʜᴛɪɴɢ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 14
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+    '2':
+      chance: 18
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+    '3':
+      chance: 22
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+    '4':
+      chance: 26
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+veinminer:
+  display: '%group-color%✥ Vein Miner'
+  description: ᴍɪɴᴇ ᴇɴᴛɪʀᴇ ᴠᴇɪɴ ᴏꜰ ᴏʀᴇꜱ
+  applies-to: Pickaxes
+  group: ELITE
+  type: MINING
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 4
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      effects:
+        - BREAK_BLOCK @Veinmine
+    '2':
+      chance: 35
+      cooldown: 3
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      effects:
+        - BREAK_BLOCK @Veinmine
+    '3':
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      effects:
+        - BREAK_BLOCK @Veinmine
+telepathy:
+  display: '%group-color%✥ Telepathy'
+  description: |-
+    ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ ᴘʟᴀᴄᴇꜱ ʙʟᴏᴄᴋꜱ ʙʀᴏᴋᴇɴ
+    ʙʏ ᴛᴏᴏʟꜱ ɪɴ ʏᴏᴜʀ ɪɴᴠᴇɴᴛᴏʀʏ.
+  applies-to: Tools
+  type: MINING
+  group: UNIQUE
+  applies:
+    - ALL_TOOLS
+  levels:
+    '1':
+      chance: 40
+      effects:
+        - TP_DROPS @Block
+    '2':
+      chance: 60
+      effects:
+        - TP_DROPS @Block
+    '3':
+      chance: 80
+      effects:
+        - TP_DROPS @Block
+    '4':
+      effects:
+        - TP_DROPS @Block
+explosivedemise:
+  display: '%group-color%✥ Explosive Demise'
+  description: |-
+    ꜱᴜᴍᴍᴏɴ ᴄʀᴇᴇᴘᴇʀꜱ ᴀꜱ ʏᴏᴜʀ ɢᴜᴀʀᴅꜱ
+    ᴡʜᴇɴ ɴᴇᴀʀ ᴅᴇᴀᴛʜ.
+  applies-to: Leggings
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - ALL_LEGGINGS
+  levels:
+    '1':
+      chance: 13
+      cooldown: 3
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:0:40 @Attacker
+    '2':
+      chance: 17
+      cooldown: 3
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '3':
+      chance: 24
+      cooldown: 3
+      conditions:
+        - '%victim health% > 7 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:0:100 @Attacker
+    '4':
+      chance: 30
+      cooldown: 3
+      conditions:
+        - '%victim health% > 7 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:1:40 @Attacker
+    '5':
+      chance: 38
+      cooldown: 3
+      conditions:
+        - '%victim health% > 8 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:2:@Victim
+        - POTION:BLINDNESS:1:80 @Attacker
+    '6':
+      chance: 46
+      cooldown: 3
+      conditions:
+        - '%victim health% > 8 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:2:@Victim
+        - POTION:BLINDNESS:1:120 @Attacker
+    '7':
+      chance: 55
+      cooldown: 3
+      conditions:
+        - '%victim health% > 8 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:2:@Victim
+        - POTION:BLINDNESS:2:60 @Attacker
+    '8':
+      chance: 69
+      cooldown: 3
+      conditions:
+        - '%victim health% > 8 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:3:@Victim
+        - POTION:BLINDNESS:2:100 @Attacker
+enderslayer:
+  display: '%group-color%✥ Ender Slayer'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ᴇɴᴅᴇʀᴍᴀɴ ᴀɴᴅ ᴇɴᴅᴇʀ ᴅʀᴀɢᴏɴꜱ.
+  applies-to: Weapons
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 16
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 21
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 29
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      chance: 34
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '5':
+      chance: 41
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+deathpunch:
+  display: '%group-color%✥ Death Punch'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ᴢᴏᴍʙɪᴇꜱ.
+  applies-to: Swords, Axes
+  type: ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 16
+      cooldown: 2
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 20
+      cooldown: 2
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 40
+      cooldown: 2
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      chance: 60
+      cooldown: 1
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '5':
+      chance: 80
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+bonecrusher:
+  display: '%group-color%✥ Bone Crusher'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ꜱᴋᴇʟᴇᴛᴏɴꜱ.
+  applies-to: Swords, Axes
+  type: ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%mob type% = SKELETON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%mob type% = SKELETON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      cooldown: 1
+      conditions:
+        - '%mob type% = SKELETON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+immolate:
+  display: '%group-color%✥ Immolate'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ꜱᴘɪᴅᴇʀꜱ.
+  applies-to: Swords, Axes
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%mob type% = SPIDER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%mob type% = SPIDER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      conditions:
+        - '%mob type% = SPIDER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+slayer:
+  display: '%group-color%✥ Slayer'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ᴘᴀꜱꜱɪᴠᴇ ᴍᴏʙꜱ.
+  applies-to: Swords, Axes
+  type: ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+hunter:
+  display: '%group-color%✥ Hunter'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ᴘᴀꜱꜱɪᴠᴇ ᴍᴏʙꜱ.
+  applies-to: Bow, Crossbow, Trident
+  type: SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      conditions:
+        - '%is hostile% = false : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+beastslayer:
+  display: '%group-color%✥ Beastslayer'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ʜᴏꜱᴛɪʟᴇ ᴍᴏʙꜱ.
+  applies-to: Swords, Axes
+  type: ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+hook:
+  display: '%group-color%✥ Hook'
+  description: ɢᴇᴛ ᴍᴏʀᴇ ᴇxᴘ ꜰʀᴏᴍ ꜰɪꜱʜɪɴɢ.
+  applies-to: Fishing Rod
+  type: CATCH_FISH
+  group: ELITE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 12
+      effects:
+        - EXP:%exp%
+    '2':
+      chance: 25
+      cooldown: 12
+      effects:
+        - EXP:%exp%
+    '3':
+      chance: 35
+      cooldown: 12
+      effects:
+        - EXP:%exp%
+bait:
+  display: '%group-color%✥ Bait'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴅᴏᴜʙʟᴇ ꜰɪꜱʜɪɴɢ ᴅʀᴏᴘꜱ.
+  applies-to: Fishing Rod
+  type: CATCH_FISH
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 10
+      effects:
+        - MORE_DROPS:1
+    '2':
+      chance: 18
+      cooldown: 15
+      effects:
+        - MORE_DROPS:1
+    '3':
+      chance: 26
+      cooldown: 20
+      effects:
+        - MORE_DROPS:1
+snap:
+  display: '%group-color%✥ Snap'
+  description: ᴘᴜʟʟ ʜɪᴛ ᴇɴᴛɪᴛʏ ᴛᴏᴡᴀʀᴅꜱ ʏᴏᴜ.
+  applies-to: Fishing Rod
+  type: CATCH_FISH
+  group: ELITE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 4
+      conditions:
+        - '%caught% = PLAYER : %allow%'
+      effects:
+        - PULL_CLOSER:1 @Victim
+    '2':
+      chance: 25
+      cooldown: 6
+      conditions:
+        - '%caught% = PLAYER : %allow%'
+      effects:
+        - PULL_CLOSER:1.5 @Victim
+    '3':
+      conditions:
+        - '%caught% = PLAYER : %allow%'
+      effects:
+        - PULL_CLOSER:2 @Victim
+lucky:
+  display: '%group-color%✥ Lucky'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɪɴᴄʀᴇᴀꜱᴇ ʟᴜᴄᴋ ᴡʜɪʟᴇ ꜰɪꜱʜɪɴɢ.
+  applies-to: Fishing Rod
+  type: RIGHT_CLICK
+  group: ULTIMATE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 75
+      cooldown: 12
+      effects:
+        - POTION:LUCK:1:1000
+    '2':
+      chance: 85
+      cooldown: 12
+      effects:
+        - POTION:LUCK:2:1000
+    '3':
+      chance: 95
+      cooldown: 12
+      effects:
+        - POTION:LUCK:3:1000
+permafrost:
+  display: '%group-color%✥ Permafrost'
+  description: ᴄʜᴀɴᴄᴇ ꜱʟᴏᴡ ᴀɴᴅ ʙʟᴇᴇᴅ ᴏᴘᴘᴏɴᴇɴᴛꜱ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 12
+      effects:
+        - DO_HARM:1 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:20 @Victim
+        - WAIT:20
+        - DO_HARM:1 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:1 @Victim
+        - BLOOD @Victim
+    '2':
+      chance: 18
+      cooldown: 12
+      effects:
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:40 @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:1 @Victim
+        - BLOOD @Victim
+    '3':
+      chance: 19
+      cooldown: 12
+      effects:
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:50 @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:1 @Victim
+        - BLOOD @Victim
+    '4':
+      chance: 21
+      cooldown: 13
+      effects:
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:60 @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+    '5':
+      chance: 25
+      cooldown: 13
+      effects:
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:1:60 @Victim
+        - WAIT:20
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+soulless:
+  display: '%group-color%✥ Soulless'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ʜᴏꜱᴛɪʟᴇ ᴍᴏʙꜱ.
+  applies-to: Bow, Crossbow, Trident
+  type: SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+reaper:
+  display: '%group-color%✥ Reaper'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ ᴛʜᴇ
+    ᴡɪᴛʜᴇʀ ᴀɴᴅ ʙʟɪɴᴅɴᴇꜱꜱ ᴇꜰꜰᴇᴄᴛꜱ
+    ᴡʜɪʟᴇ ᴅᴇᴀʟɪɴɢ ᴅᴀᴍᴀɢᴇ
+  applies-to: Axe
+  settings:
+    showActionBar: true
+  type: ATTACK
+  group: ELITE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 8
+      cooldown: 16
+      effects:
+        - POTION:WITHER:0:35 @Victim
+        - POTION:BLINDNESS:0:35 @Victim
+    '2':
+      chance: 10
+      cooldown: 14
+      effects:
+        - POTION:WITHER:0:40 @Victim
+        - POTION:BLINDNESS:0:40 @Victim
+    '3':
+      chance: 12
+      cooldown: 12
+      effects:
+        - POTION:WITHER:0:50 @Victim
+        - POTION:BLINDNESS:0:50 @Victim
+    '4':
+      chance: 14
+      cooldown: 10
+      effects:
+        - POTION:WITHER:0:60 @Victim
+        - POTION:BLINDNESS:0:60 @Victim
+netherslayer:
+  display: '%group-color%✥ Nether Slayer'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ɴᴇᴛʜᴇʀ ᴍᴏʙꜱ.
+  applies-to: Weapons
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 16
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 21
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIEor %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 29
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '4':
+      chance: 34
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '5':
+      chance: 41
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+blind:
+  display: '%group-color%✥ Blind'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴏꜰ ᴄᴀᴜꜱɪɴɢ ʙʟɪɴᴅɴᴇꜱꜱ 
+    ᴡʜᴇɴ ᴀᴛᴛᴀᴄᴋɪɴɢ.
+  applies-to: Swords
+  type: ATTACK
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 17
+      cooldown: 5
+      effects:
+        - POTION:BLINDNESS:0:60 @Victim
+    '2':
+      chance: 25
+      cooldown: 5
+      effects:
+        - POTION:BLINDNESS:1:80 @Victim
+    '3':
+      chance: 33
+      cooldown: 5
+      effects:
+        - POTION:BLINDNESS:2:100 @Victim
+allure:
+  display: '%group-color%✥ Allure'
+  description: ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋ ᴘᴜʟʟꜱ ᴍᴏʙꜱ ᴛᴏᴡᴀʀᴅꜱ ʏᴏᴜ.
+  applies-to: Swords
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      effects:
+        - PULL_CLOSER:1 @Victim
+    '2':
+      chance: 60
+      effects:
+        - PULL_CLOSER:1.5 @Victim
+    '3':
+      effects:
+        - PULL_CLOSER:2 @Victim
+frozen:
+  display: '%group-color%✥ Frozen'
+  description: |-
+    ᴄᴀɴ ᴄᴀᴜꜱᴇ ꜱʟᴏᴡɴᴇꜱꜱ ᴛᴏ ᴀᴛᴛᴀᴄᴋᴇʀ
+    ᴡʜᴇɴ ᴅᴇꜰᴇɴᴅɪɴɢ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 19
+      cooldown: 6
+      effects:
+        - POTION:SLOW:0:40 @Attacker
+    '2':
+      chance: 19
+      cooldown: 6
+      effects:
+        - POTION:SLOW:1:50 @Attacker
+    '3':
+      chance: 26
+      cooldown: 6
+      effects:
+        - POTION:SLOW:2:60 @Attacker
+paralyze:
+  display: '%group-color%✥ Paralyze'
+  description: |-
+    ɢɪᴠᴇꜱ ʟɪɢʜᴛɴɪɴɢ ᴇꜰꜰᴇᴄᴛ ᴀɴᴅ ᴀ ᴄʜᴀɴᴄᴇ
+    ꜰᴏʀ ꜱʟᴏᴡɴᴇꜱꜱ ᴀɴᴅ ꜱʟᴏᴡ ꜱᴡɪɴɢɪɴɢ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 7
+      cooldown: 3
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:0:60 @Victim
+        - POTION:SLOW_DIGGING:0:60 @Victim
+    '2':
+      chance: 10
+      cooldown: 3
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:0:100 @Victim
+        - POTION:SLOW_DIGGING:0:100 @Victim
+    '3':
+      chance: 13
+      cooldown: 3
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:1:60 @Victim
+        - POTION:SLOW_DIGGING:1:60 @Victim
+    '4':
+      chance: 16
+      cooldown: 3
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:1:100 @Victim
+        - POTION:SLOW_DIGGING:1:100 @Victim
+poison:
+  display: '%group-color%✥ Poison'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴏꜰ ɢɪᴠɪɴɢ ᴘᴏɪꜱᴏɴ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 6
+      cooldown: 2
+      effects:
+        - POTION:POISON:0:80 @Victim
+    '2':
+      chance: 22
+      cooldown: 2
+      effects:
+        - POTION:POISON:0:120 @Victim
+    '3':
+      chance: 35
+      cooldown: 2
+      effects:
+        - POTION:POISON:1:80 @Victim
+virus:
+  display: '%group-color%✥ Virus'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴏꜰ ɢɪᴠɪɴɢ ᴘᴏɪꜱᴏɴ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Bow, Crossbow, Trident
+  type: SHOOT_MOB;SHOOT
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 6
+      cooldown: 2
+      effects:
+        - POTION:POISON:0:80 @Victim
+    '2':
+      chance: 22
+      cooldown: 2
+      effects:
+        - POTION:POISON:0:120 @Victim
+    '3':
+      chance: 35
+      cooldown: 2
+      effects:
+        - POTION:POISON:1:80 @Victim
+poisoned:
+  display: '%group-color%✥ Poisoned'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ᴘᴏɪꜱᴏɴ ᴛᴏ ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋᴇʀ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB;DEFENSE_PROJECTILE
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 8
+      cooldown: 6
+      effects:
+        - POTION:POISON:0:60 @Attacker
+    '2':
+      chance: 12
+      cooldown: 6
+      effects:
+        - POTION:POISON:0:120 @Attacker
+    '3':
+      chance: 17
+      cooldown: 6
+      effects:
+        - POTION:POISON:1:60 @Attacker
+    '4':
+      chance: 23
+      cooldown: 6
+      effects:
+        - POTION:POISON:1:120 @Attacker
+reforged:
+  display: '%group-color%✥ Reforged'
+  description: |-
+    ᴘʀᴏᴛᴇᴄᴛꜱ ᴡᴇᴀᴘᴏɴꜱ ᴀɴᴅ ᴛᴏᴏʟꜱ ᴅᴜʀᴀʙɪʟɪᴛʏ, ɪᴛᴇᴍꜱ ᴡɪʟʟ ʙᴇ ᴛᴀᴋᴇ
+    ʟᴏɴɢᴇʀ ᴛᴏ ʙʀᴇᴀᴋ.
+  applies-to: Weapons and tools
+  type: ATTACK_MOB;MINING
+  group: ELITE
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+    - ALL_PICKAXE
+    - ALL_SPADE
+  levels:
+    '1':
+      chance: 10
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '2':
+      chance: 20
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '3':
+      chance: 30
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '4':
+      chance: 40
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '5':
+      chance: 50
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '6':
+      chance: 60
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '7':
+      chance: 70
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '8':
+      chance: 80
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '9':
+      chance: 90
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '10':
+      effects:
+        - ADD_DURABILITY_ITEM:1
+snare:
+  display: '%group-color%✥ Snare'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱʟᴏᴡ ᴀɴᴅ ꜰᴀᴛɪɢᴜᴇ
+    ᴇɴᴇᴍɪᴇꜱ ᴡɪᴛʜ ᴘʀᴏᴊᴇᴄᴛɪʟᴇꜱ.
+  applies-to: Bows
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 12
+      cooldown: 3
+      effects:
+        - POTION:SLOW:0:80 @Victim
+        - POTION:SLOW_DIGGING:0:80 @Victim
+    '2':
+      chance: 19
+      cooldown: 3
+      effects:
+        - POTION:SLOW:0:120 @Victim
+        - POTION:SLOW_DIGGING:0:120 @Victim
+    '3':
+      chance: 24
+      cooldown: 3
+      effects:
+        - POTION:SLOW:1:80 @Victim
+        - POTION:SLOW_DIGGING:1:80 @Victim
+    '4':
+      chance: 29
+      cooldown: 3
+      effects:
+        - POTION:SLOW:1:120 @Victim
+        - POTION:SLOW_DIGGING:1:120 @Victim
+springs:
+  display: '%group-color%✥ Springs'
+  description: ɢɪᴠᴇꜱ ᴊᴜᴍᴘ ʙᴏᴏꜱᴛ.
+  applies-to: Boots
+  type: EFFECT_STATIC
+  group: ELITE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - POTION:JUMP:0
+    '2':
+      effects:
+        - POTION:JUMP:1
+    '3':
+      effects:
+        - POTION:JUMP:2
+undeadruse:
+  display: '%group-color%✥ Undead Ruse'
+  description: |-
+    ᴡʜᴇɴ ʜɪᴛ ʏᴏᴜ ʜᴀᴠᴇ ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴘᴀᴡɴ ᴢᴏᴍʙɪᴇ
+    ʜᴏʀᴅᴇꜱ ᴛᴏ ᴅɪꜱᴛʀᴀᴄᴛ ᴀɴᴅ ᴅɪꜱᴏʀɪᴇɴᴛ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛꜱ.
+  applies-to: Boots
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 3
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '2':
+      chance: 4
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '3':
+      chance: 5
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '4':
+      chance: 6
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '5':
+      chance: 7
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '6':
+      chance: 8
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:3:@Victim
+    '7':
+      chance: 10
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:3:@Victim
+    '8':
+      chance: 14
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:4:@Victim
+    '9':
+      chance: 18
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:4:@Victim
+    '10':
+      chance: 22
+      cooldown: 6
+      effects:
+        - GUARD:ZOMBIE:8:5:@Victim
+voodoo:
+  display: '%group-color%✥ Voodoo'
+  description: ɢɪᴠᴇꜱ ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴇᴀʟ ᴡᴇᴀᴋɴᴇꜱꜱ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 5
+      cooldown: 2
+      effects:
+        - POTION:WEAKNESS:0:60 @Attacker
+    '2':
+      chance: 7
+      cooldown: 2
+      effects:
+        - POTION:WEAKNESS:0:100 @Attacker
+    '3':
+      chance: 9
+      cooldown: 2
+      effects:
+        - POTION:WEAKNESS:0:140 @Attacker
+    '4':
+      chance: 13
+      cooldown: 2
+      effects:
+        - POTION:WEAKNESS:0:60 @Attacker
+    '5':
+      chance: 16
+      cooldown: 2
+      effects:
+        - POTION:WEAKNESS:0:100 @Attacker
+    '6':
+      chance: 21
+      cooldown: 2
+      effects:
+        - POTION:WEAKNESS:0:120 @Attacker
+wither:
+  display: '%group-color%✥ Wither'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ᴛʜᴇ ᴡɪᴛʜᴇʀ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 9
+      cooldown: 3
+      effects:
+        - POTION:WITHER:0:60 @Attacker
+    '2':
+      chance: 11
+      cooldown: 3
+      effects:
+        - POTION:WITHER:0:100 @Attacker
+    '3':
+      chance: 14
+      cooldown: 3
+      effects:
+        - POTION:WITHER:0:140 @Attacker
+    '4':
+      chance: 17
+      cooldown: 3
+      effects:
+        - POTION:WITHER:1:60 @Attacker
+    '5':
+      chance: 21
+      cooldown: 3
+      effects:
+        - POTION:WITHER:1:100 @Attacker
+perish:
+  display: '%group-color%✥ Perish'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ᴛʜᴇ ᴡɪᴛʜᴇʀ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Bow, Crossbow, Trident
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 9
+      cooldown: 3
+      effects:
+        - POTION:WITHER:0:60 @Victim
+    '2':
+      chance: 11
+      cooldown: 3
+      effects:
+        - POTION:WITHER:0:100 @Victim
+    '3':
+      chance: 14
+      cooldown: 3
+      effects:
+        - POTION:WITHER:0:140 @Victim
+    '4':
+      chance: 17
+      cooldown: 3
+      effects:
+        - POTION:WITHER:1:60 @Victim
+    '5':
+      chance: 21
+      cooldown: 3
+      effects:
+        - POTION:WITHER:1:100 @Victim
+smokebomb:
+  display: '%group-color%✥ Smoke Bomb'
+  description: |-
+    ᴡʜᴇɴ ʏᴏᴜ ᴀʀᴇ ɴᴇᴀʀ ᴅᴇᴀᴛʜ, ʏᴏᴜ
+    ᴡɪʟʟ ꜱᴘᴀᴡɴ ᴀ ꜱᴍᴏᴋᴇ ʙᴏᴍʙ ᴛᴏ
+    ᴅɪꜱᴛʀᴀᴄᴛ ʏᴏᴜʀ ᴇɴᴇᴍɪᴇꜱ.
+  applies-to: Helmet
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      chance: 9
+      cooldown: 2
+      conditions:
+        - '%victim health% > 4 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '2':
+      chance: 15
+      cooldown: 2
+      conditions:
+        - '%victim health% > 4 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '3':
+      chance: 23
+      cooldown: 2
+      conditions:
+        - '%victim health% > 4 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:100 @Attacker
+    '4':
+      chance: 28
+      cooldown: 2
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:100 @Attacker
+    '5':
+      chance: 30
+      cooldown: 2
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:1:60 @Attacker
+    '6':
+      chance: 34
+      cooldown: 2
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:1:100 @Attacker
+    '7':
+      chance: 36
+      cooldown: 2
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:1:140 @Attacker
+    '8':
+      chance: 38
+      cooldown: 2
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:2:120 @Attacker
+infernal:
+  display: '%group-color%✥ Infernal'
+  description: ᴇxᴘʟᴏꜱɪᴠᴇ ꜰɪʀᴇ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 2
+      effects:
+        - PARTICLE:BURN:2:20
+        - BURN:2 @Victim
+    '2':
+      chance: 30
+      cooldown: 2
+      effects:
+        - PARTICLE:BURN:2:40
+        - BURN:4 @Victim
+    '3':
+      chance: 50
+      cooldown: 2
+      effects:
+        - PARTICLE:BURN:3:20
+        - BURN:6 @Victim
+extinguish:
+  display: '%group-color%✥ Extinguish'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴇxᴛɪɴɢᴜɪꜱʜ ʏᴏᴜʀꜱᴇʟꜰ
+    ᴡʜᴇɴ ᴏɴ ꜰɪʀᴇ.
+  applies-to: Leggings
+  type: DEFENSE;DEFENSE_MOB;FIRE
+  group: ELITE
+  applies:
+    - ALL_LEGGINGS
+  levels:
+    '1':
+      chance: 20
+      effects:
+        - WAIT:1
+        - EXTINGUISH @Victim
+    '2':
+      chance: 60
+      effects:
+        - WAIT:1
+        - EXTINGUISH @Victim
+    '3':
+      chance: 80
+      effects:
+        - WAIT:1
+        - EXTINGUISH @Victim
+shockwave:
+  display: '%group-color%✥ Shockwave'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴘᴜꜱʜ ʙᴀᴄᴋ ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋᴇʀ
+    ᴡʜᴇɴ ʏᴏᴜʀ ʜᴇᴀʟᴛʜ ɪꜱ ʟᴏᴡ.
+  applies-to: Chestplates
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 10
+      cooldown: 4
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:0.5 @Attacker
+    '2':
+      chance: 20
+      cooldown: 4
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:1.0 @Attacker
+    '3':
+      chance: 30
+      cooldown: 4
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:1.5 @Attacker
+    '4':
+      chance: 40
+      cooldown: 4
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:2.0 @Attacker
+    '5':
+      chance: 50
+      cooldown: 4
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:2.5 @Attacker
+vampire:
+  display: '%group-color%✥ Vampire'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ʜᴇᴀʟ ʏᴏᴜ ꜰᴏʀ ᴜᴘ ᴛᴏ
+    3ʜᴘ ᴀ ꜰᴇᴡ ꜱᴇᴄᴏɴᴅꜱ ᴀꜰᴛᴇʀ ʏᴏᴜ ꜱᴛʀɪᴋᴇ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 7
+      cooldown: 4
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>1-6</random number>
+    '2':
+      chance: 12
+      cooldown: 4
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>1-6</random number>
+    '3':
+      chance: 15
+      cooldown: 4
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>1-6</random number>
+greatsword:
+  display: '%group-color%✥ Greatsword'
+  description: |-
+    ᴍᴜʟᴛɪᴘʟɪᴇꜱ ᴅᴀᴍᴀɢᴇ ᴀɢᴀɪɴꜱᴛ ᴘʟᴀʏᴇʀꜱ ᴡʜᴏ ᴀʀᴇ
+    ᴡɪᴇʟᴅɪɴɢ ᴀ ʙᴏᴡ ᴀᴛ ᴛʜᴇ ᴛɪᴍᴇ ᴛʜᴇʏ ᴀʀᴇ ʜɪᴛ.
+  applies-to: Sword
+  type: ATTACK
+  group: ELITE
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>45-70</random number> @Attacker
+    '2':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>75-90</random number> @Attacker
+    '3':
+      chance: 35
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+    '4':
+      chance: 45
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>105-205</random number>
+    '5':
+      chance: 55
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>105-205</random number>
+bowmaster:
+  display: '%group-color%✥ Bowmaster'
+  description: |-
+    ᴍᴜʟᴛɪᴘʟɪᴇꜱ​ ᴅᴀᴍᴀɢᴇ ᴀɢᴀɪɴꜱᴛ ​ᴘʟᴀʏᴇʀꜱ ᴡʜᴏ ᴀʀᴇ
+    ᴡɪᴇʟᴅɪɴɢ ᴀ ꜱᴡᴏʀᴅ ᴀᴛ ᴛʜᴇ ᴛɪᴍᴇ ᴛʜᴇʏ ᴀʀᴇ ʜɪᴛ.
+  applies-to: Bow, Crossbow, Trident
+  type: SHOOT
+  group: ELITE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 15
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>45-70</random number> @Attacker
+    '2':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>75-90</random number> @Attacker
+    '3':
+      chance: 35
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+    '4':
+      chance: 45
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>105-205</random number>
+    '5':
+      chance: 55
+      cooldown: 2
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>105-205</random number>
+hardened:
+  display: '%group-color%✥ Hardened'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴄᴏᴠᴇʀ ᴅᴜʀᴀʙɪʟɪᴛʏ ᴡʜᴇɴ ᴅᴀᴍᴀɢᴇᴅ ʙʏ ᴘʟᴀʏᴇʀꜱ.
+  applies-to: Armor
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 25
+      cooldown: 7
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:1 @Victim
+    '2':
+      chance: 35
+      cooldown: 7
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:1 @Victim
+    '3':
+      chance: 45
+      cooldown: 7
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:2 @Victim
+patch:
+  display: '%group-color%✥ Patch'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴄᴏᴠᴇʀ ᴅᴜʀᴀʙɪʟɪᴛʏ ᴡʜᴇɴ ᴅᴀᴍᴀɢᴇᴅ ʙʏ ᴍᴏʙꜱ.
+  applies-to: Armor
+  type: DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 25
+      cooldown: 7
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:1 @Victim
+    '2':
+      chance: 35
+      cooldown: 7
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:1 @Victim
+    '3':
+      chance: 45
+      cooldown: 7
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:2 @Victim
+rocketescape:
+  display: '%group-color%✥ Rocket Escape'
+  description: ʙʟᴀꜱᴛ ᴏꜰꜰ ɪɴᴛᴏ ᴛʜᴇ ᴀɪʀ ᴀᴛ ʟᴏᴡ ʜᴘ.
+  applies-to: Boots
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 20
+      cooldown: 8
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - BOOST:UP:20 @Victim
+    '2':
+      chance: 34
+      cooldown: 8
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - BOOST:UP:25 @Victim
+    '3':
+      chance: 40
+      cooldown: 8
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - BOOST:UP:30 @Victim
+trickster:
+  display: '%group-color%✥ Trickster'
+  description: |-
+    ᴡʜᴇɴ ʜɪᴛ ʏᴏᴜ ʜᴀᴠᴇ ᴀ
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ ᴅɪʀᴇᴄᴛʟʏ
+    ʙᴇʜɪɴᴅ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 8
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '2':
+      chance: 14
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '3':
+      chance: 17
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '4':
+      chance: 21
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '5':
+      chance: 29
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '6':
+      chance: 37
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '7':
+      chance: 46
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '8':
+      chance: 51
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+timber:
+  display: '%group-color%✥ Timber'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʙʀᴇᴀᴋ ᴀ ᴛʀᴇᴇ ɪɴ ᴏɴᴇ ʜɪᴛ
+  applies-to: Axes
+  group: ULTIMATE
+  type: MINING
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      effects:
+        - BREAK_TREE @Block
+    '2':
+      chance: 35
+      cooldown: 5
+      effects:
+        - BREAK_TREE @Block
+    '3':
+      chance: 55
+      cooldown: 6
+      effects:
+        - BREAK_TREE @Block
+distance:
+  display: '%group-color%✥ Distance'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅɪꜱᴛᴀɴᴄᴇ ʏᴏᴜʀꜱᴇʟꜰ ꜰʀᴏᴍ ʏᴏᴜʀ ᴇɴᴇᴍɪᴇꜱ
+    ᴀɴᴅ ɢᴀɪɴ ʀᴇɢᴇɴᴇʀᴀᴛɪᴏɴ.
+  applies-to: Weapons
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 16
+      cooldown: 6
+      effects:
+        - PULL_AWAY:3.0 @Victim
+        - POTION:REGENERATION:0:20 @Attacker
+    '2':
+      chance: 20
+      cooldown: 6
+      effects:
+        - PULL_AWAY:4.5 @Victim
+        - POTION:REGENERATION:0:20 @Attacker
+    '3':
+      chance: 24
+      cooldown: 6
+      effects:
+        - PULL_AWAY:5.0 @Victim
+        - POTION:REGENERATION:1:20 @Attacker
+    '4':
+      chance: 28
+      cooldown: 6
+      effects:
+        - PULL_AWAY:6.5 @Victim
+        - POTION:REGENERATION:1:40 @Attacker
+cleave:
+  display: '%group-color%✥ Cleave'
+  description: |-
+    ᴅᴀᴍᴀɢᴇꜱ ᴘʟᴀʏᴇʀꜱ ᴡɪᴛʜɪɴ ᴀ ʀᴀᴅɪᴜꜱ
+    ᴛʜᴀᴛ ɪɴᴄʀᴇᴀꜱᴇꜱ ᴡɪᴛʜ ᴛʜᴇ ʟᴇᴠᴇʟ ᴏꜰ ᴇɴᴄʜᴀɴᴛ.
+  applies-to: Axes
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 4
+      cooldown: 8
+      effects:
+        - DO_HARM:<random number>1-2</random number> @Aoe{radius=2,target=damageable}
+    '2':
+      chance: 5
+      cooldown: 8
+      effects:
+        - DO_HARM:<random number>1-2</random number> @Aoe{radius=2,target=damageable}
+    '3':
+      chance: 6
+      cooldown: 9
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=3,target=damageable}
+    '4':
+      chance: 7
+      cooldown: 9
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=4,target=damageable}
+    '5':
+      chance: 9
+      cooldown: 10
+      effects:
+        - DO_HARM:<random number>2-3</random number> @Aoe{radius=5,target=damageable}
+    '6':
+      chance: 12
+      cooldown: 12
+      effects:
+        - DO_HARM:<random number>2-3</random number> @Aoe{radius=6,target=damageable}
+    '7':
+      chance: 15
+      cooldown: 14
+      effects:
+        - DO_HARM:<random number>2-3</random number> @Aoe{radius=7,target=damageable}
+angelic:
+  display: '%group-color%✥ Angelic'
+  description: ʜᴇᴀʟꜱ ᴡʜᴇɴ ᴅᴀᴍᴀɢᴇᴅ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 9
+      cooldown: 7
+      effects:
+        - ADD_HEALTH:<random number>1-3</random number> @Victim
+    '2':
+      chance: 14
+      cooldown: 9
+      effects:
+        - ADD_HEALTH:<random number>1-3</random number> @Victim
+    '3':
+      chance: 17
+      cooldown: 11
+      effects:
+        - ADD_HEALTH:<random number>1-3</random number> @Victim
+    '4':
+      chance: 26
+      cooldown: 13
+      effects:
+        - ADD_HEALTH:<random number>1-4</random number> @Victim
+    '5':
+      chance: 34
+      cooldown: 15
+      effects:
+        - ADD_HEALTH:<random number>1-4</random number> @Victim
+curse:
+  display: '%group-color%✥ Curse'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ʏᴏᴜʀ ᴇɴᴇᴍʏ ᴍɪɴɪɴɢ ꜰᴀᴛɪɢᴜᴇ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 13
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+    '2':
+      chance: 17
+      cooldown: 15
+      effects:
+        - POTION:SLOW_DIGGING:1:100 @Attacker
+diminish:
+  display: '%group-color%✥ Diminish'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ʏᴏᴜʀ ᴇɴᴇᴍʏ ᴍɪɴɪɴɢ ꜰᴀᴛɪɢᴜᴇ.
+  applies-to: Axes
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 13
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Victim
+interrupt:
+  display: '%group-color%✥ Interrupt'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ʏᴏᴜʀ ᴇɴᴇᴍʏ ᴍɪɴɪɴɢ ꜰᴀᴛɪɢᴜᴇ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 13
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Victim
+    '2':
+      chance: 17
+      cooldown: 15
+      effects:
+        - POTION:SLOW_DIGGING:1:100 @Victim
+exalted:
+  display: '%group-color%✥ Exalted'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴏꜰ ʀᴇᴍᴏᴠɪɴɢ
+    ʙᴀᴅ ᴘᴏᴛɪᴏɴ ᴇꜰꜰᴇᴄᴛꜱ.
+  applies-to: Swords
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 12
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+    '2':
+      chance: 16
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+    '3':
+      chance: 22
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+    '4':
+      chance: 36
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+ragdoll:
+  display: '%group-color%✥ Ragdoll'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʙᴇ ᴘᴜꜱʜᴇᴅ
+    ʙᴀᴄᴋ ᴡʜᴇɴ ɢᴇᴛᴛɪɴɢ ʜɪᴛ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 10
+      cooldown: 4
+      effects:
+        - PULL_AWAY:0.1 @Victim
+    '2':
+      chance: 20
+      cooldown: 4
+      effects:
+        - PULL_AWAY:0.2 @Victim
+    '3':
+      chance: 30
+      cooldown: 4
+      effects:
+        - PULL_AWAY:0.3 @Victim
+    '4':
+      chance: 50
+      cooldown: 4
+      effects:
+        - PULL_AWAY:0.4 @Victim
+block:
+  display: '%group-color%✥ Block'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ɴᴇɢᴀᴛᴇ ᴀɴ ᴀᴛᴛᴀᴄᴋ
+    ᴀɴᴅ ᴅᴇᴀʟ ᴜᴘ ᴛᴏ 4 ᴅᴀᴍᴀɢᴇ ʙᴀᴄᴋ.
+  applies-to: Swords
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 16
+      cooldown: 4
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+        - DO_HARM:<random number>1-4</random number> @Attacker
+    '2':
+      chance: 22
+      cooldown: 4
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+        - DO_HARM:<random number>1-4</random number> @Attacker
+    '3':
+      chance: 30
+      cooldown: 4
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+        - DO_HARM:<random number>1-4</random number> @Attacker
+trench:
+  display: '%group-color%✥ Trench'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʙʀᴇᴀᴋ ɪɴ 3x3 ᴀʀᴇᴀ.
+  applies-to: Pickaxes, Shovels
+  type: MINING
+  group: ULTIMATE
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+  levels:
+    '1':
+      chance: 13
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '2':
+      chance: 26
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '3':
+      chance: 36
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '4':
+      chance: 49
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '5':
+      chance: 59
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '6':
+      chance: 72
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '7':
+      chance: 85
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '8':
+      chance: 90
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '9':
+      chance: 100
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+dodge:
+  display: '%group-color%✥ Dodge'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴏᴅɢᴇ ᴘʜʏꜱɪᴄᴀʟ ᴇɴᴇᴍʏ,
+    ᴄʜᴀɴᴄᴇ ɪɴᴄʀᴇᴀꜱᴇꜱ ᴡʜᴇɴ ꜱɴᴇᴀᴋɪɴɢ.
+  applies-to: Armor
+  type: DEFENSE
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 7
+      cooldown: 8
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '2':
+      chance: 12
+      cooldown: 8
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '3':
+      chance: 16
+      cooldown: 8
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '4':
+      chance: 22
+      cooldown: 8
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '5':
+      chance: 27
+      cooldown: 8
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim 
+turmoil:
+  display: '%group-color%✥ Turmoil'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴘʀᴇᴠᴇɴᴛ ᴏᴘᴘᴏɴᴇɴᴛꜱ
+    ɢᴜᴀʀᴅꜱ ꜰʀᴏᴍ ꜱᴘᴀᴡɴɪɴɢ.
+  applies-to: Armor
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 10
+      cooldown: 8
+      effects:
+        - DISABLE_ACTIVATION:guardians:4
+        - DISABLE_ACTIVATION:spirits:4
+        - DISABLE_ACTIVATION:explosivedemise:4
+        - DISABLE_ACTIVATION:undeadruse:4
+    '2':
+      chance: 14
+      cooldown: 8
+      effects:
+        - DISABLE_ACTIVATION:guardians:4
+        - DISABLE_ACTIVATION:spirits:4
+        - DISABLE_ACTIVATION:explosivedemise:4
+        - DISABLE_ACTIVATION:undeadruse:4
+    '3':
+      chance: 18
+      cooldown: 8
+      effects:
+        - DISABLE_ACTIVATION:guardians:4
+        - DISABLE_ACTIVATION:spirits:4
+        - DISABLE_ACTIVATION:explosivedemise:4
+        - DISABLE_ACTIVATION:undeadruse:4
+guardians:
+  display: '%group-color%✥ Guardians'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴘᴀᴡɴ ɪʀᴏɴ ɢᴏʟᴇᴍꜱ ᴛᴏ
+    ᴀꜱꜱɪꜱᴛ ʏᴏᴜ ᴀɴᴅ ᴡᴀᴛᴄʜ ᴏᴠᴇʀ ʏᴏᴜ.
+  applies-to: Armor
+  type: DEFENSE
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 6
+      cooldown: 8
+      effects:
+        - GUARD:IRON_GOLEM:8:1 @Victim
+    '2':
+      chance: 9
+      cooldown: 8
+      effects:
+        - GUARD:IRON_GOLEM:8:1 @Victim
+    '3':
+      chance: 13
+      cooldown: 8
+      effects:
+        - GUARD:IRON_GOLEM:8:1 @Victim
+    '4':
+      chance: 14
+      cooldown: 8
+      effects:
+        - GUARD:IRON_GOLEM:8:1 @Victim
+    '5':
+      chance: 16
+      cooldown: 9
+      effects:
+        - GUARD:IRON_GOLEM:8:1 @Victim
+    '6':
+      chance: 17
+      cooldown: 10
+      effects:
+        - GUARD:IRON_GOLEM:8:2 @Victim
+    '7':
+      chance: 18
+      cooldown: 12
+      effects:
+        - GUARD:IRON_GOLEM:8:2 @Victim
+    '8':
+      chance: 20
+      cooldown: 12
+      effects:
+        - GUARD:IRON_GOLEM:8:3 @Victim
+    '9':
+      chance: 22
+      cooldown: 15
+      effects:
+        - GUARD:IRON_GOLEM:8:3 @Victim
+    '10':
+      chance: 24
+      cooldown: 15
+      effects:
+        - GUARD:IRON_GOLEM:8:4 @Victim 
+momentum:
+  display: '%group-color%✥ Momentum'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴀɪɴ ꜱᴘᴇᴇᴅ ʙᴏᴏꜱᴛ
+    ᴡɪᴛʜ ꜰɪʀᴇᴡᴏʀᴋꜱ.
+  applies-to: Elytra
+  type: RIGHT_CLICK
+  group: ELITE
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 10
+      cooldown: 5
+      conditions:
+        - '%player is holding% = FIREWORK_ROCKET : %allow%'
+      effects:
+        - POTION:SPEED:0:40
+    '2':
+      chance: 25
+      cooldown: 5
+      conditions:
+        - '%player is holding% = FIREWORK_ROCKET : %allow%'
+      effects:
+        - POTION:SPEED:1:60
+    '3':
+      chance: 45
+      cooldown: 5
+      conditions:
+        - '%player is holding% = FIREWORK_ROCKET : %allow%'
+      effects:
+        - POTION:SPEED:2:80
+reinforced:
+  display: '%group-color%✥ Reinforced'
+  description: ʀᴇᴅᴜᴄᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴛᴏ ʏᴏᴜ.
+  applies-to: Elytra
+  type: DEFENSE;DEFENSE_MOB;DEFENSE_PROJECTILE
+  group: ULTIMATE
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 15
+      cooldown: 1
+      effects:
+        - DECREASE_DAMAGE:15
+    '2':
+      chance: 45
+      cooldown: 1
+      effects:
+        - DECREASE_DAMAGE:25
+    '3':
+      chance: 60
+      cooldown: 1
+      effects:
+        - DECREASE_DAMAGE:35
+    '4':
+      chance: 75
+      cooldown: 1
+      effects:
+        - DECREASE_DAMAGE:45 
+implants:
+  display: '%group-color%✥ Implants'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇꜱᴛᴏʀᴇ ꜰᴏᴏᴅ ᴇᴠᴇʀʏ ꜰᴇᴡ ꜱᴇᴄᴏɴᴅꜱ.
+  applies-to: Helmets
+  type: REPEATING
+  group: ULTIMATE
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      chance: 30
+      time: 5
+      effects:
+        - ADD_FOOD:1
+    '2':
+      chance: 50
+      time: 5
+      effects:
+        - ADD_FOOD:1
+    '3':
+      chance: 70
+      time: 5
+      effects:
+        - ADD_FOOD:1
+obsidianshield:
+  display: '%group-color%✥ Obsidianshield'
+  description: ɢɪᴠᴇꜱ ᴘᴇʀᴍᴀɴᴇɴᴛ ꜰɪʀᴇ ʀᴇꜱɪꜱᴛᴀɴᴄᴇ.
+  applies-to: Armor
+  type: EFFECT_STATIC
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      effects:
+        - POTION:FIRE_RESISTANCE:0
+piercing:
+  display: '%group-color%✥ Piercing'
+  description: ɪɴꜰʟɪᴄᴛꜱ ᴍᴏʀᴇ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Bows
+  type: SHOOT;SHOOT_MOB
+  group: ULTIMATE
+  applies:
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 13
+      cooldown: 3
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 19
+      cooldown: 3
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 25
+      cooldown: 3
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '4':
+      chance: 32
+      cooldown: 3
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '5':
+      chance: 37
+      cooldown: 3
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+archer:
+  display: '%group-color%✥ Archer'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴡɪᴛʜ ʙᴏᴡꜱ.
+  applies-to: Bow
+  type: SHOOT;SHOOT_MOB
+  group: ULTIMATE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 13
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 19
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 25
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '4':
+      chance: 32
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+marksman:
+  display: '%group-color%✥ Marksman'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴡɪᴛʜ ᴄʀᴏꜱꜱʙᴏᴡꜱ.
+  applies-to: Crossbow
+  type: SHOOT;SHOOT_MOB
+  group: ELITE
+  applies:
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 13
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 19
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 25
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '4':
+      chance: 32
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+poseidon:
+  display: '%group-color%✥ Poseidon'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ ᴡɪᴛʜ ᴛʀɪᴅᴇɴᴛꜱ.
+  applies-to: Trident
+  type: SHOOT;SHOOT_MOB
+  group: ELITE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 13
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 19
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 25
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '4':
+      chance: 32
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+safeguard:
+  display: '%group-color%✥ Safeguard'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴀɪɴ ᴅᴀᴍᴀɢᴇ ʀᴇꜱɪꜱᴛᴀɴᴄᴇ
+    ᴡʜᴇɴ ᴅᴇꜰᴇɴᴅɪɴɢ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 5
+      cooldown: 5
+      effects:
+        - POTION:DAMAGE_RESISTANCE:0:60 @Victim
+    '2':
+      chance: 9
+      cooldown: 5
+      effects:
+        - POTION:DAMAGE_RESISTANCE:1:60 @Victim
+disappear:
+  display: '%group-color%✥ Disappear'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʙᴇᴄᴏᴍᴇ ɪɴᴠɪꜱɪʙʟᴇ ᴡʜᴇɴ
+    ʟᴏᴡ ᴏɴ ʜᴇᴀʟᴛʜ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 20
+      cooldown: 20
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:60 @Victim
+    '2':
+      chance: 23
+      cooldown: 20
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:80 @Victim
+    '3':
+      chance: 26
+      cooldown: 20
+      conditions:
+        - '%victim health% > 7 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:100 @Victim
+    '4':
+      chance: 30
+      cooldown: 20
+      conditions:
+        - '%victim health% > 8 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:120 @Victim
+confuse:
+  display: '%group-color%✥ Confuse'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ɴᴀᴜꜱᴇᴀ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Swords
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 12
+      cooldown: 6
+      effects:
+        - POTION:CONFUSION:0:60 @Victim
+    '2':
+      chance: 14
+      cooldown: 7
+      effects:
+        - POTION:CONFUSION:1:60 @Victim
+    '3':
+      chance: 16
+      cooldown: 8
+      effects:
+        - POTION:CONFUSION:2:60 @Victim
+    '4':
+      chance: 18
+      cooldown: 8
+      effects:
+        - POTION:CONFUSION:3:60 @Victim
+disintegrate:
+  display: '%group-color%✥ Disintegrate'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴇᴀʟ ᴇxᴛʀᴀ ᴅᴜʀᴀʙɪʟɪᴛʏ ᴅᴀᴍᴀɢᴇ ᴛᴏ
+    ᴀʟʟ ᴇɴᴇᴍʏ ᴀʀᴍᴏʀ ᴡɪᴛʜ ᴇᴠᴇʀʏ ᴀᴛᴛᴀᴄᴋ.
+  applies-to: Swords
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 12
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+    '2':
+      chance: 25
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+    '3':
+      chance: 39
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+    '4':
+      chance: 46
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+shatter:
+  display: '%group-color%✥ Shatter'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴇᴀʟ ᴇxᴛʀᴀ ᴅᴜʀᴀʙɪʟɪᴛʏ ᴅᴀᴍᴀɢᴇ ᴛᴏ
+    ᴀʟʟ ᴇɴᴇᴍʏ ᴀʀᴍᴏʀ ᴡɪᴛʜ ᴇᴠᴇʀʏ ᴀᴛᴛᴀᴄᴋ.
+  applies-to: Axes
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 12
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+    '2':
+      chance: 25
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+    '3':
+      chance: 39
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+    '4':
+      chance: 46
+      cooldown: 2
+      effects:
+        - ADD_DURABILITY_ARMOR:-2 @Victim
+heavy:
+  display: '%group-color%✥ Heavy'
+  description: |-
+    ᴅᴇᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ꜰʀᴏᴍ ᴇɴᴇᴍʏ ʙᴏᴡꜱ
+    ʙʏ 2% ᴘᴇʀ ʟᴇᴠᴇʟ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_PROJECTILE
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 4
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:2 @Victim
+    '2':
+      chance: 9
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Victim
+    '3':
+      chance: 12
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Victim
+    '4':
+      chance: 16
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:8 @Victim
+    '5':
+      chance: 21
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:10 @Victim
+devour:
+  display: '%group-color%✥ Devour'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇꜱᴛᴏʀᴇ ꜰᴏᴏᴅ ᴡʜɪʟᴇ ᴋɪʟʟɪɴɢ ᴍᴏʙꜱ.
+  applies-to: Weapons
+  type: KILL_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      effects:
+        - ADD_FOOD:1
+    '2':
+      chance: 15
+      effects:
+        - ADD_FOOD:1
+    '3':
+      chance: 20
+      effects:
+        - ADD_FOOD:1
+replenish:
+  display: '%group-color%✥ Replenish'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇꜱᴛᴏʀᴇ ꜰᴏᴏᴅ ᴡʜɪʟᴇ ᴍɪɴɪɴɢ.
+  applies-to: Pickaxes
+  type: MINING
+  group: ELITE
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      chance: 30
+      effects:
+        - ADD_FOOD:1
+    '2':
+      chance: 40
+      effects:
+        - ADD_FOOD:2
+    '3':
+      chance: 60
+      effects:
+        - ADD_FOOD:3
+hellfire:
+  display: '%group-color%✥ Hellfire'
+  description: ᴀʀʀᴏᴡꜱ ᴛᴜʀɴ ɪɴᴛᴏ ꜰɪʀᴇʙᴀʟʟꜱ.
+  applies-to: Bow
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 10
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '2':
+      chance: 25
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '3':
+      chance: 35
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '4':
+      chance: 50
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '5':
+      chance: 70
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+missile:
+  display: '%group-color%✥ Missile'
+  description: ᴀʀʀᴏᴡꜱ ᴛᴜʀɴ ɪɴᴛᴏ ꜰɪʀᴇʙᴀʟʟꜱ.
+  applies-to: Crossbow
+  settings:
+    showActionBar: true
+  type: SHOOT;SHOOT_MOB
+  group: ELITE
+  applies:
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 10
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '2':
+      chance: 25
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '3':
+      chance: 35
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '4':
+      chance: 50
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+    '5':
+      chance: 70
+      cooldown: 3
+      effects:
+        - FIREBALL @Victim
+longbow:
+  display: '%group-color%✥ Longbow'
+  description: |-
+    ɢʀᴇᴀᴛʟʏ ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴅᴇᴀʟᴛ
+    ᴛᴏ ᴇɴᴇᴍʏ ᴘʟᴀʏᴇʀꜱ ᴛʜᴀᴛ ʜᴀᴠᴇ
+    ᴀ ʙᴏᴡ ɪɴ ᴛʜᴇɪʀ ʜᴀɴᴅꜱ.
+  applies-to: Bow
+  settings:
+    showActionBar: true
+  type: SHOOT
+  group: ULTIMATE
+  applies:
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 12
+      cooldown: 4
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-50</random number> @Attacker
+    '2':
+      chance: 17
+      cooldown: 4
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-50</random number> @Attacker
+    '3':
+      chance: 25
+      cooldown: 4
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-100</random number> @Attacker
+    '4':
+      chance: 33
+      cooldown: 4
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-100</random number> @Attacker
+tank:
+  display: '%group-color%✥ Tank'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴇᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ꜰʀᴏᴍ ᴇɴᴇᴍʏ
+    ᴀxᴇꜱ ʙʏ 2% ᴘᴇʀ ʟᴇᴠᴇʟ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 5
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:2 @Victim
+    '2':
+      chance: 8
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Victim
+    '3':
+      chance: 12
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Victim
+    '4':
+      chance: 16
+      cooldown: 3
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:8 @Victim
+swordsman:
+  display: '%group-color%✥ Swordsman'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴅᴜᴄᴇꜱ ɪɴᴄᴏᴍɪɴɢ ᴅᴀᴍᴀɢᴇ ᴡʜɪʟᴇ
+    ᴡɪᴇʟᴅɪɴɢ ᴀ ꜱᴡᴏʀᴅ ʙʏ ᴜᴘ ᴛᴏ 22% ᴀᴛ ᴍᴀx ʟᴇᴠᴇʟ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 4
+      cooldown: 4
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>1-4</random number> @Victim
+    '2':
+      chance: 9
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>8-12</random number> @Victim
+    '3':
+      chance: 13
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>12-15</random number> @Victim
+    '4':
+      chance: 16
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>15-18</random number> @Victim
+    '5':
+      chance: 21
+      cooldown: 4
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>18-22</random number> @Victim
+critical:
+  display: '%group-color%✥ Critical'
+  description: ɪɴᴄʀᴇᴀꜱᴇ ᴅᴀᴍᴀɢᴇ ᴅᴏɴᴇ ᴡɪᴛʜ ᴄʀɪᴛɪᴄᴀʟ ʜɪᴛ.
+  applies-to: Swords
+  type: ATTACK_MOB;ATTACK
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 7
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:10
+    '2':
+      chance: 8
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:15
+    '3':
+      chance: 12
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:20
+rebound:
+  display: '%group-color%✥ Rebound'
+  description: ɢᴀɪɴ ꜱᴏᴍᴇ ʜᴇᴀʟᴛʜ ʙᴀᴄᴋ ᴀꜰᴛᴇʀ ᴋɪʟʟꜱ.
+  applies-to: Weapons
+  type: KILL_PLAYER;KILL_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 5
+      effects:
+        - ADD_HEALTH:2 @Attacker
+    '2':
+      chance: 35
+      cooldown: 5
+      effects:
+        - ADD_HEALTH:4 @Attacker
+    '3':
+      chance: 45
+      cooldown: 5
+      effects:
+        - ADD_HEALTH:6 @Attacker
+thunderlord:
+  display: '%group-color%✥ Thunderlord'
+  description: |-
+    ꜱᴛʀɪᴋᴇ ᴍᴏɴꜱᴛᴇʀꜱ ᴡɪᴛʜ ʟɪɢʜᴛɴɪɴɢ
+    ᴇᴠᴇʀʏ 3 ᴄᴏɴꜱᴇᴄᴜᴛɪᴠᴇ ʜɪᴛꜱ.
+  applies-to: Weapons
+  type: ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%attacker combo% > 2 : %allow%'
+      effects:
+        - LIGHTNING @Victim
+        - RESET_COMBO @Attacker
+    '2':
+      chance: 45
+      cooldown: 2
+      conditions:
+        - '%attacker combo% > 2 : %allow%'
+      effects:
+        - LIGHTNING @Victim
+        - RESET_COMBO @Attacker
+    '3':
+      chance: 75
+      cooldown: 2
+      conditions:
+        - '%attacker combo% > 2 : %allow%'
+      effects:
+        - LIGHTNING @Victim
+        - RESET_COMBO @Attacker
+netherling:
+  display: '%group-color%✥ Netherling'
+  description: ᴅᴏᴜʙʟᴇ ᴅᴀᴍᴀɢᴇ ᴛᴏ ᴍᴏʙꜱ ɪɴ ɴᴇᴛʜᴇʀ.
+  applies-to: Swords
+  type: ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      conditions:
+        - '%player world% contains NETHER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:50
+    '2':
+      chance: 50
+      conditions:
+        - '%player world% contains NETHER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:50
+    '3':
+      chance: 75
+      conditions:
+        - '%player world% contains NETHER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:50
+endmaster:
+  display: '%group-color%✥ Endmaster'
+  description: ᴅᴏᴜʙʟᴇ ᴅᴀᴍᴀɢᴇ ᴛᴏ ᴍᴏʙꜱ ɪɴ ᴇɴᴅ.
+  applies-to: Swords
+  type: ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      conditions:
+        - '%player world% contains _END : %allow%'
+      effects:
+        - INCREASE_DAMAGE:50
+    '2':
+      chance: 50
+      conditions:
+        - '%player world% contains _END : %allow%'
+      effects:
+        - INCREASE_DAMAGE:50
+    '3':
+      chance: 75
+      conditions:
+        - '%player world% contains _END : %allow%'
+      effects:
+        - INCREASE_DAMAGE:50
+creeperarmor:
+  display: '%group-color%✥ Creeper Armor'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʙᴇ ɪᴍᴍᴜɴᴇ ᴛᴏ ᴇxᴘʟᴏꜱɪᴠᴇ ᴅᴀᴍᴀɢᴇ, ᴀᴛ
+    ʜɪɢʜᴇʀ ʟᴇᴠᴇʟꜱ ʏᴏᴜ ʜᴀᴠᴇ ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ʜᴇᴀʟ.
+  applies-to: Armor
+  type: EXPLOSION
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 25
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 50
+      effects:
+        - CANCEL_EVENT
+    '3':
+      chance: 75
+      effects:
+        - CANCEL_EVENT
+        - ADD_HEALTH:<random number>1-2</random number>
+spirits:
+  display: '%group-color%✥ Spirits'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴘᴀᴡɴ ɢᴜᴀʀᴅ ʙʟᴀᴢᴇꜱ.
+  applies-to: Armor
+  type: DEFENSE
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 2
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:3:@Victim
+    '2':
+      chance: 2
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '3':
+      chance: 3
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '4':
+      chance: 5
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '5':
+      chance: 8
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '6':
+      chance: 12
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '7':
+      chance: 15
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '8':
+      chance: 19
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '9':
+      chance: 22
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:4:@Victim
+    '10':
+      chance: 27
+      cooldown: 8
+      effects:
+        - GUARD:BLAZE:8:5:@Victim
+bleed:
+  display: '%group-color%✥ Bleed'
+  description: ᴍᴀᴋᴇ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ ʙʟᴇᴇᴅ.
+  applies-to: Axes
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 8
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '2':
+      chance: 15
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '3':
+      chance: 23
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '4':
+      chance: 30
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '5':
+      chance: 44
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '6':
+      chance: 60
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+lavawalker:
+  display: '%group-color%✥ Lava Walker'
+  description: ᴡᴀʟᴋ ᴏɴ ʟᴀᴠᴀ.
+  applies-to: Boots
+  type: EFFECT_STATIC
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - LAVA_WALKER
+waterwalker:
+  display: '%group-color%✥ Water Walker'
+  description: ᴡᴀʟᴋ ᴏɴ ᴡᴀᴛᴇʀ.
+  applies-to: Boots
+  type: EFFECT_STATIC
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - WATER_WALKER
+aqua:
+  display: '%group-color%✥ Aqua'
+  description: ᴅᴇᴀʟ ᴅᴏᴜʙʟᴇ ᴅᴀᴍᴀɢᴇ ᴡʜɪʟᴇ ɪɴ ᴡᴀᴛᴇʀ.
+  applies-to: Boots
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 8
+      cooldown: 3
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+    '2':
+      chance: 13
+      cooldown: 3
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+    '3':
+      chance: 19
+      cooldown: 5
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+    '4':
+      chance: 23
+      cooldown: 5
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+judgement:
+  display: '%group-color%✥ Judgement'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ᴘᴏɪꜱᴏɴɪɴɢ ᴏᴘᴘᴏɴᴇɴᴛ ᴀɴᴅ
+    ɢᴀɪɴɪɴɢ ʀᴇɢᴇɴᴇʀᴀᴛɪᴏɴ.
+  applies-to: Elytra
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 6
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '2':
+      chance: 8
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '3':
+      chance: 10
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '4':
+      chance: 12
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:1:60 @Victim
+    '5':
+      chance: 16
+      cooldown: 25
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:1:100 @Victim
+divert:
+  display: '%group-color%✥ Divert'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ᴘᴏɪꜱᴏɴɪɴɢ ᴏᴘᴘᴏɴᴇɴᴛ ᴀɴᴅ
+    ɢᴀɪɴɪɴɢ ʀᴇɢᴇɴᴇʀᴀᴛɪᴏɴ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 6
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '2':
+      chance: 8
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '3':
+      chance: 10
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '4':
+      chance: 12
+      cooldown: 20
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:1:60 @Victim
+    '5':
+      chance: 16
+      cooldown: 25
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:1:100 @Victim
+unholy:
+  display: '%group-color%✥ Unholy'
+  description: ᴅᴇꜰᴇɴᴅ ᴡɪᴛʜ ᴡᴇᴀᴋɴᴇꜱꜱ ᴀɴᴅ ᴡɪᴛʜᴇʀ ᴇꜰꜰᴇᴄᴛꜱ.
+  applies-to: Armor
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:60 @Attacker
+        - POTION:WEAKNESS:0:100 @Attacker
+    '2':
+      chance: 4
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Attacker
+        - POTION:WEAKNESS:0:5 @Attacker
+    '3':
+      chance: 6
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Attacker
+        - POTION:WEAKNESS:0:100 @Attacker
+    '4':
+      chance: 8
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Attacker
+        - POTION:WEAKNESS:0:100 @Attacker
+    '5':
+      chance: 10
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Attacker
+        - POTION:WEAKNESS:0:100 @Attacker
+chaos:
+  display: '%group-color%✥ Chaos'
+  description: ᴅᴇᴀʟ ᴡᴇᴀᴋɴᴇꜱꜱ ᴀɴᴅ ᴡɪᴛʜᴇʀ ᴇꜰꜰᴇᴄᴛꜱ.
+  applies-to: Trident
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:60 @Victim
+        - POTION:WEAKNESS:0:100 @Victim
+    '2':
+      chance: 4
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Victim
+        - POTION:WEAKNESS:0:5 @Victim
+    '3':
+      chance: 6
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Victim
+        - POTION:WEAKNESS:0:100 @Victim
+    '4':
+      chance: 8
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Victim
+        - POTION:WEAKNESS:0:100 @Victim
+    '5':
+      chance: 10
+      cooldown: 40
+      effects:
+        - POTION:WITHER:1:60 @Victim
+        - POTION:WEAKNESS:0:100 @Victim
+convulse:
+  display: '%group-color%✥ Convulse'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴛʜʀᴏᴡ ʏᴏᴜʀ
+    ᴀᴛᴛᴀᴄᴋᴇʀꜱ ɪɴᴛᴏ ᴛʜᴇ ᴀɪʀ.
+  applies-to: Boots
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 8
+      cooldown: 10
+      effects:
+        - BOOST:UP:5 @Attacker
+    '2':
+      chance: 10
+      cooldown: 10
+      effects:
+        - BOOST:UP:6 @Attacker
+    '3':
+      chance: 12
+      cooldown: 10
+      effects:
+        - BOOST:UP:7 @Attacker
+    '4':
+      chance: 14
+      cooldown: 10
+      effects:
+        - BOOST:UP:8 @Attacker
+    '5':
+      chance: 16
+      cooldown: 10
+      effects:
+        - BOOST:UP:9 @Attacker
+    '6':
+      chance: 18
+      cooldown: 10
+      effects:
+        - BOOST:UP:10 @Attacker
+chunky:
+  display: '%group-color%✥ Chunky'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ʟᴇꜱꜱ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Chestplates
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 10
+      effects:
+        - NEGATE_DAMAGE:10 @Victim
+    '2':
+      chance: 10
+      cooldown: 10
+      effects:
+        - NEGATE_DAMAGE:20 @Victim
+    '3':
+      chance: 12
+      cooldown: 10
+      effects:
+        - NEGATE_DAMAGE:30 @Victim
+    '4':
+      chance: 15
+      cooldown: 10
+      effects:
+        - NEGATE_DAMAGE:40 @Victim
+    '5':
+      chance: 18
+      cooldown: 10
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+    '6':
+      chance: 20
+      cooldown: 10
+      effects:
+        - NEGATE_DAMAGE:60 @Victim
+barbarian:
+  display: '%group-color%✥ Barbarian'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɪɴꜰʟɪᴄᴛꜱ ᴍᴏʀᴇ ᴀxᴇ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Axes
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 8
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+    '2':
+      chance: 15
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+    '3':
+      chance: 19
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+    '4':
+      chance: 25
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+lucid:
+  display: '%group-color%✥ Lucid'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴄᴜʀᴇ ʙʟɪɴᴅɴᴇꜱꜱ ᴀɴᴅ
+    ɢᴀɪɴ ɴɪɢʜᴛ ᴠɪꜱɪᴏɴ ᴡʜᴇɴ ʜɪᴛ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 22
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:40 @Victim
+    '2':
+      chance: 32
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:60 @Victim
+    '3':
+      chance: 42
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:80 @Victim
+doublestrike:
+  display: '%group-color%✥ Double Strike'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴛʀɪᴋᴇ ᴛᴡɪᴄᴇ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 8
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+    '2':
+      chance: 13
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+    '3':
+      chance: 19
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+gears:
+  display: '%group-color%✥ Gears'
+  description: ᴀᴅᴅᴇᴅ ꜱᴘᴇᴇᴅ ᴡʜᴇɴ ᴇqᴜɪᴘᴘᴇᴅ.
+  applies-to: Boots
+  type: EFFECT_STATIC
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - POTION:SPEED:0
+    '2':
+      effects:
+        - POTION:SPEED:1
+    '3':
+      effects:
+        - POTION:SPEED:2
+inflame:
+  display: '%group-color%✥ Inflame'
+  description: ꜱᴇᴛ ᴀʟʟ ᴘʟᴀʏᴇʀꜱ ɪɴ ʀᴀᴅɪᴜꜱ ᴏɴ ꜰɪʀᴇ.
+  applies-to: Axes
+  group: LEGENDARY
+  type: ATTACK
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      cooldown: 4
+      effects:
+        - PARTICLE:FALLING_LAVA:5:0 <aoe> radius=2 target=damageable </aoe>
+        - BURN:40 <aoe> radius=2 target=damageable </aoe>
+    '2':
+      chance: 12
+      cooldown: 5
+      effects:
+        - PARTICLE:FALLING_LAVA:5:0 <aoe> radius=4 target=damageable </aoe>
+        - BURN:50 <aoe> radius=6 target=damageable </aoe>
+    '3':
+      chance: 16
+      cooldown: 5
+      effects:
+        - PARTICLE:FALLING_LAVA:5:0 <aoe> radius=4 target=damageable </aoe>
+        - BURN:60 <aoe> radius=4 target=damageable </aoe>
+immolation:
+  display: '%group-color%✥ Immolation'
+  description: ꜱᴇᴛ ᴀʟʟ ᴍᴏʙꜱ ɪɴ ʀᴀᴅɪᴜꜱ ᴏɴ ꜰɪʀᴇ.
+  applies-to: Swords
+  group: ULTIMATE
+  type: ATTACK_MOB
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 10
+      cooldown: 4
+      effects:
+        - PARTICLE:FALLING_LAVA:5:0 @Aoe{radius=2,target=mobs}
+        - BURN:40 @Aoe{radius=2,target=mobs}
+    '2':
+      chance: 12
+      cooldown: 5
+      effects:
+        - PARTICLE:FALLING_LAVA:5:0@Aoe{radius=4,target=mobs}
+        - BURN:50 @Aoe{radius=4,target=mobs}
+    '3':
+      chance: 16
+      cooldown: 5
+      effects:
+        - PARTICLE:FALLING_LAVA:5:0 @Aoe{radius=6,target=mobs}
+        - BURN:60 @Aoe{radius=6,target=mobs}
+killaura:
+  display: '%group-color%✥ Kill Aura'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴋɪʟʟ ᴍᴜʟᴛɪᴘʟᴇ
+    ᴍᴏɴꜱᴛᴇʀꜱ ɪɴ ʀᴀᴅɪᴜꜱ.
+  applies-to: Swords
+  group: LEGENDARY
+  type: ATTACK_MOB
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 5
+      cooldown: 3
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=2,target=mobs}
+        - KILL:1 @Aoe{radius=2,target=mobs}
+    '2':
+      chance: 8
+      cooldown: 4
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=2,target=mobs}
+        - KILL:1 @Aoe{radius=2,target=mobs}
+    '3':
+      chance: 12
+      cooldown: 5
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=3,target=mobs}
+        - KILL:1 @Aoe{radius=3,target=mobs}
+    '4':
+      chance: 15
+      cooldown: 5
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=3,target=mobs}
+        - KILL:1 @Aoe{radius=3,target=mobs}
+    '5':
+      chance: 18
+      cooldown: 6
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=4,target=mobs}
+        - KILL:1 @Aoe{radius=4,target=mobs}
+inquisitive:
+  display: '%group-color%✥ Inquisitive'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɪɴᴄʀᴇᴀꜱᴇ ᴇxᴘ ᴅʀᴏᴘꜱ ꜰʀᴏᴍ ᴍᴏʙꜱ.
+  applies-to: Swords
+  type: KILL_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      cooldown: 4
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+    '2':
+      chance: 35
+      cooldown: 4
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+    '3':
+      chance: 40
+      cooldown: 4
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+    '4':
+      chance: 45
+      cooldown: 4
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+lifesteal:
+  display: '%group-color%✥ Lifesteal'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴛᴇᴀʟ ʜᴇᴀʟᴛʜ
+    ᴡʜᴇɴ ᴀᴛᴛᴀᴄᴋɪɴɢ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 9
+      cooldown: 15
+      effects:
+        - STEAL_HEALTH:<random number>1-3</random number> @Attacker
+    '2':
+      chance: 13
+      cooldown: 15
+      effects:
+        - STEAL_HEALTH:<random number>1-3</random number> @Attacker
+    '3':
+      chance: 17
+      cooldown: 15
+      effects:
+        - STEAL_HEALTH:<random number>1-4</random number> @Attacker
+    '4':
+      chance: 21
+      cooldown: 15
+      effects:
+        - STEAL_HEALTH:<random number>1-5</random number> @Attacker
+    '5':
+      chance: 25
+      cooldown: 15
+      effects:
+        - STEAL_HEALTH:<random number>1-5</random number> @Attacker
+overload:
+  display: '%group-color%✥ Overload'
+  description: ᴜɴʟᴏᴄᴋꜱ ᴀᴅᴅɪᴛɪᴏɴᴀʟ ʜᴇᴀʀᴛꜱ.
+  applies-to: Armor
+  type: EFFECT_STATIC
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      effects:
+        - POTION:HEALTH_BOOST:0
+    '2':
+      effects:
+        - POTION:HEALTH_BOOST:1
+    '3':
+      effects:
+        - POTION:HEALTH_BOOST:2
+armored:
+  display: '%group-color%✥ Armored'
+  description: ᴅᴇᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ꜰʀᴏᴍ ᴇɴᴇᴍʏ\ꜱᴡᴏʀᴅꜱ ʙʏ 2% ᴘᴇʀ ʟᴇᴠᴇʟ.
+  applies-to: Armor
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 6
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:2 @Attacker
+    '2':
+      chance: 12
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Attacker
+    '3':
+      chance: 16
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Attacker
+    '4':
+      chance: 20
+      cooldown: 8
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:8 @Attacker
+blacksmith:
+  display: '%group-color%✥ Blacksmith'
+  description: |-
+    ʀᴇᴘᴀɪʀ ʏᴏᴜʀ ᴡᴇᴀᴘᴏɴ ɪɴ ᴇxᴄʜᴀɴɢᴇ
+    ꜰᴏʀ ᴅᴇᴀʟɪɴɢ ʟᴇꜱꜱ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Axe
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 9
+      cooldown: 3
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:3
+        - HALF_DAMAGE
+        - PARTICLE:BLOCK_DUST:20:1
+    '2':
+      chance: 15
+      cooldown: 3
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:3
+        - HALF_DAMAGE
+        - PARTICLE:BLOCK_DUST:20:1
+    '3':
+      chance: 23
+      cooldown: 3
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:3
+        - HALF_DAMAGE
+        - PARTICLE:BLOCK_DUST:20:1
+    '4':
+      chance: 31
+      cooldown: 3
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:4
+        - HALF_DAMAGE
+        - PARTICLE:BLOCK_DUST:20:1
+    '5':
+      chance: 39
+      cooldown: 3
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:4
+        - HALF_DAMAGE
+        - PARTICLE:BLOCK_DUST:20:1
+immortal:
+  display: '%group-color%✥ Immortal'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴘʀᴇᴠᴇɴᴛꜱ ʏᴏᴜʀ ᴀʀᴍᴏʀ
+    ꜰʀᴏᴍ ᴛᴀᴋɪɴɢ ᴅᴜʀᴀʙɪʟɪᴛʏ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 12
+      cooldown: 40
+      effects:
+        - ADD_DURABILITY_ARMOR:10 @Victim
+    '2':
+      chance: 18
+      cooldown: 40
+      effects:
+        - ADD_DURABILITY_ARMOR:10 @Victim
+    '3':
+      chance: 25
+      cooldown: 40
+      effects:
+        - ADD_DURABILITY_ARMOR:10 @Victim
+    '4':
+      chance: 31
+      cooldown: 40
+      effects:
+        - ADD_DURABILITY_ARMOR:10 @Victim
+unbreakable:
+  display: '%group-color%✥ Unbreakable'
+  description: ᴛᴏᴏʟꜱ ᴡɪᴛʜ ᴛʜɪꜱ ᴇɴᴄʜᴀɴᴛ ʙᴇᴄᴏᴍᴇ ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ
+  applies-to: Tools
+  type: MINING;ATTACK;ATTACK_MOB
+  group: FABLED
+  applies:
+    - ALL_TOOLS
+  levels:
+    '1':
+      effects:
+        - REPAIR
+abiding:
+  display: '%group-color%✥ Abiding'
+  description: ᴡᴇᴀᴘᴏɴꜱ ᴡɪᴛʜ ᴛʜɪꜱ ᴇɴᴄʜᴀɴᴛ ʙᴇᴄᴏᴍᴇ ᴜɴʙʀᴇᴀᴋᴀʙʟᴇ
+  applies-to: Weapons
+  type: ATTACK;ATTACK_MOB;SHOOT;SHOOT_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+    - BOW
+  levels:
+    '1':
+      effects:
+        - REPAIR @Attacker
+disarmor:
+  display: '%group-color%✥ Disarmor'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ᴜɴᴇqᴜɪᴘᴘɪɴɢ ʀᴀɴᴅᴏᴍ
+    ᴀʀᴍᴏʀ ᴘɪᴇᴄᴇ ꜰʀᴏᴍ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Sword
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 0.4
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '2':
+      chance: 0.8
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '3':
+      chance: 1.0
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '4':
+      chance: 1.2
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '5':
+      chance: 1.4
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '6':
+      chance: 1.6
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '7':
+      chance: 1.8
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+    '8':
+      chance: 2
+      cooldown: 6
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - MESSAGE:§6§l** YOU HAVE BEEN DISARMORED ** @Victim
+striker:
+  display: '%group-color%✥ Striker'
+  description: ʀᴀɪɴ ᴀʀʀᴏᴡꜱ ᴏᴠᴇʀ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Bow
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 15
+      cooldown: 8
+      effects:
+        - SPAWN_ARROWS @Victim
+    '2':
+      chance: 18
+      cooldown: 8
+      effects:
+        - SPAWN_ARROWS @Victim
+    '3':
+      chance: 22
+      cooldown: 8
+      effects:
+        - SPAWN_ARROWS @Victim
+sniper:
+  display: '%group-color%✥ Sniper'
+  description: |-
+    ʜᴇᴀᴅꜱʜᴏᴛꜱ ᴡɪᴛʜ ʙᴏᴡꜱ
+    ᴅᴇᴀʟ ᴅᴏᴜʙʟᴇ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Bow
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      conditions:
+        - '%is headshot% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '2':
+      chance: 20
+      cooldown: 5
+      conditions:
+        - '%is headshot% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '3':
+      chance: 25
+      cooldown: 5
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '4':
+      chance: 30
+      cooldown: 5
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '5':
+      chance: 35
+      cooldown: 5
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+deadshot:
+  display: '%group-color%✥ Deadshot'
+  description: |-
+    ʜᴇᴀᴅꜱʜᴏᴛꜱ ᴡɪᴛʜ ᴛʀɪᴅᴇɴᴛꜱ
+    ᴅᴇᴀʟ ᴅᴏᴜʙʟᴇ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Trident
+  type: SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      conditions:
+        - '%is headshot% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '2':
+      chance: 20
+      cooldown: 5
+      conditions:
+        - '%is headshot% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '3':
+      chance: 25
+      cooldown: 5
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '4':
+      chance: 30
+      cooldown: 5
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '5':
+      chance: 35
+      cooldown: 5
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+soulbound:
+  display: '%group-color%✥ Soulbound'
+  description: ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ᴋᴇᴇᴘ ɪᴛᴇᴍ ᴏɴ ᴅᴇᴀᴛʜ.
+  applies-to: Weapons + Tools + Bows + Armor
+  type: DEATH;PASSIVE_DEATH
+  group: FABLED
+  applies:
+    - ALL_TOOLS
+    - ALL_SWORD
+    - BOW
+    - CROSSBOW
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 4
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+    '2':
+      chance: 6
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+    '3':
+      chance: 8
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+neutralize:
+  display: '%group-color%✥ Neutralize'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅɪꜱᴀʀᴍ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Bow, Crossbow
+  settings:
+    showActionBar: true
+  type: SHOOT
+  group: FABLED
+  applies:
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 5
+      cooldown: 20
+      effects:
+        - DISARM @Victim
+    '2':
+      chance: 10
+      cooldown: 20
+      effects:
+        - DISARM @Victim
+disarm:
+  display: '%group-color%✥ Disarm'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅɪꜱᴀʀᴍ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Swords
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 2
+      cooldown: 20
+      effects:
+        - DISARM @Victim
+    '2':
+      chance: 4
+      cooldown: 20
+      effects:
+        - DISARM @Victim
+    '3':
+      chance: 5
+      cooldown: 20
+      effects:
+        - DISARM @Victim
+phoenix:
+  display: '%group-color%✥ Phoenix'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴠɪᴠᴇ ʏᴏᴜʀꜱᴇʟꜰ ᴡʜᴇɴ ᴋɪʟʟᴇᴅ.
+  applies-to: Chestplates
+  type: DEATH
+  group: FABLED
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 20
+      effects:
+        - REVIVE @Victim
+    '2':
+      chance: 7
+      cooldown: 20
+      effects:
+        - REVIVE @Victim
+    '3':
+      chance: 9
+      cooldown: 20
+      effects:
+        - REVIVE @Victim
+scare:
+  display: '%group-color%✥ Scare'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴘʟᴀᴄᴇ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛꜱ ʜᴇʟᴍᴇᴛ
+    ᴛᴏ ᴀ ᴘᴜᴍᴘᴋɪɴ ꜰᴏʀ ᴀ ꜱʜᴏʀᴛ ᴛɪᴍᴇ.
+  applies-to: Weapons
+  type: ATTACK
+  group: FABLED
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1.8
+      cooldown: 20
+      effects:
+        - PUMPKIN:40 @Victim
+        - PLAY_SOUND_OUTLOUD:BLOCK_ANVIL_LAND
+    '2':
+      chance: 3.6
+      cooldown: 20
+      effects:
+        - PUMPKIN:40 @Victim
+        - PLAY_SOUND_OUTLOUD:BLOCK_ANVIL_LAND
+    '3':
+      chance: 4.4
+      cooldown: 20
+      effects:
+        - PUMPKIN:60 @Victim
+        - PLAY_SOUND_OUTLOUD:BLOCK_ANVIL_LAND
+    '4':
+      chance: 5.2
+      cooldown: 20
+      effects:
+        - PUMPKIN:60 @Victim
+        - PLAY_SOUND_OUTLOUD:BLOCK_ANVIL_LAND
+    '5':
+      chance: 6
+      cooldown: 20
+      effects:
+        - PUMPKIN:80 @Victim
+        - PLAY_SOUND_OUTLOUD:BLOCK_ANVIL_LAND
+strife:
+  display: '%group-color%✥ Strife'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴛʀɪᴅᴇɴᴛ ᴍᴇʟᴇᴇ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Trident
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 5
+      cooldown: 3
+      effects:
+        - INCREASE_DAMAGE:15
+    '2':
+      chance: 10
+      cooldown: 6
+      effects:
+        - INCREASE_DAMAGE:25
+    '3':
+      chance: 15
+      cooldown: 8
+      effects:
+        - INCREASE_DAMAGE:30
+spark:
+  display: '%group-color%✥ Spark'
+  description: ʟɪɢʜᴛ ᴏᴘᴘᴏɴᴇɴᴛꜱ ᴏɴ ꜰɪʀᴇ.
+  applies-to: Trident
+  type: ATTACK;ATTACK_MOB;SHOOT;SHOOT_MOB
+  group: ELITE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 25
+      cooldown: 3
+      effects:
+        - BURN:40 @Victim
+    '2':
+      chance: 35
+      cooldown: 6
+      effects:
+        - BURN:40 @Victim
+    '3':
+      chance: 15
+      cooldown: 8
+      effects:
+        - BURN:40 @Victim
+bluntforce:
+  display: '%group-color%✥ Blunt Force'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴛʀɪᴋᴇ ᴡɪᴛʜ ɢʀᴇᴀᴛ ꜰᴏʀᴄᴇ.
+  applies-to: Axes
+  group: ELITE
+  type: ATTACK
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 5
+      effects:
+        - DO_HARM:1 @Attacker
+    '2':
+      chance: 8
+      cooldown: 5
+      effects:
+        - DO_HARM:2 @Attacker
+    '3':
+      chance: 10
+      cooldown: 5
+      effects:
+        - DO_HARM:3 @Attacker
+    '4':
+      chance: 12
+      cooldown: 5
+      effects:
+        - DO_HARM:4 @Attacker
+aegis:
+  display: '%group-color%✥ Aegis'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴀɪɴ ꜱᴘᴇᴇᴅ ᴡʜᴇɴ ᴛᴀᴋɪɴɢ ꜰᴀʟʟ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Boots
+  type: FALL_DAMAGE
+  group: ULTIMATE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 40
+      cooldown: 3
+      effects:
+        - POTION:SPEED:0:60
+    '2':
+      chance: 60
+      cooldown: 3
+      effects:
+        - POTION:SPEED:1:60
+    '3':
+      chance: 70
+      cooldown: 3
+      effects:
+        - POTION:SPEED:2:60 
+launch:
+  display: '%group-color%✥ Launch'
+  description: ʟᴀᴜɴᴄʜ ʏᴏᴜʀꜱᴇʟꜰ ʙʏ ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ.
+  applies-to: Swords
+  type: RIGHT_CLICK
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 20
+      cooldown: 15
+      effects:
+        - BOOST:UP:8
+        - PARTICLE:CLOUD:20:2
+    '2':
+      chance: 27
+      cooldown: 15
+      effects:
+        - BOOST:UP:9
+        - PARTICLE:CLOUD:20:2
+    '3':
+      chance: 35
+      cooldown: 10
+      effects:
+        - BOOST:UP:10
+        - PARTICLE:CLOUD:20:2
+slingshot:
+  display: '%group-color%✥ Slingshot'
+  description: ʙᴏᴏꜱᴛ ʏᴏᴜʀꜱᴇʟꜰ ɪɴᴛᴏ ꜰʟɪɢʜᴛ ʙʏ ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ.
+  applies-to: Elytra
+  type: RIGHT_CLICK
+  group: LEGENDARY
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 20
+      cooldown: 15
+      conditions:
+        - '%is holding% contains FIREWORK : %stop%'
+      effects:
+        - BOOST:UP:10
+    '2':
+      chance: 40
+      cooldown: 10
+      conditions:
+        - '%is holding% contains FIREWORK : %stop%'
+      effects:
+        - BOOST:UP:12
+    '3':
+      chance: 50
+      cooldown: 5
+      conditions:
+        - '%is holding% contains FIREWORK : %stop%'
+      effects:
+        - BOOST:UP:16
+nulify:
+  display: '%group-color%✥ Nulify'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴅᴇᴀʟ ᴅᴏᴜʙʟᴇ ᴅᴀᴍᴀɢᴇ
+    ᴡʜɪʟᴇ ʟᴇᴀᴠɪɴɢ ᴇɴᴇᴍʏ ʙʟɪɴᴅ.
+    ᴄᴏꜱᴛꜱ 40 ꜱᴏᴜʟꜱ / ᴀᴄᴛɪᴠᴀᴛɪᴏɴ.
+  applies-to: Weapons
+  type: ATTACK
+  group: FABLED
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 8
+      cooldown: 10
+      conditions:
+        - '%souls on item% < 40 : %stop%'
+      effects:
+        - REMOVE_SOULS:40 @Attacker
+        - INCREASE_DAMAGE:100
+        - POTION:BLINDNESS:0:80 @Victim
+        - PARTICLE:FLASH:1:0 @Victim
+    '2':
+      chance: 10
+      cooldown: 10
+      conditions:
+        - '%souls on item% < 40 : %stop%'
+      effects:
+        - REMOVE_SOULS:40 @Attacker
+        - POTION:BLINDNESS:1:80 @Victim
+        - PARTICLE:FLASH:2:0 @Victim
+    '3':
+      chance: 12
+      cooldown: 10
+      souls: 40
+      effects:
+        - INCREASE_DAMAGE:100
+        - POTION:BLINDNESS:2:80 @Victim
+        - PARTICLE:FLASH:3:0 @Victim
+    '4':
+      chance: 14
+      cooldown: 10
+      conditions:
+        - '%souls on item% < 40 : %stop%'
+      effects:
+        - REMOVE_SOULS:40 @Attacker
+        - POTION:BLINDNESS:3:80 @Victim
+        - PARTICLE:FLASH:4:0 @Victim
+rush:
+  display: '%group-color%✥ Rush'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ꜱᴘᴇᴇᴅ ʙᴏᴏꜱᴛ ᴡʜᴇɴ
+    ᴛᴀᴋɪɴɢ ᴏꜰꜰ ᴡɪᴛʜ ᴇʟʏᴛʀᴀ.
+    ᴄᴏꜱᴛꜱ 10 ꜱᴏᴜʟꜱ / ᴀᴄᴛɪᴠᴀᴛɪᴏɴ.
+  applies-to: Elytra
+  type: ELYTRA_FLY
+  group: FABLED
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      conditions:
+        - '%souls on item% < 10 : %stop%'
+      effects:
+        - REMOVE_SOULS:10
+        - POTION:SPEED:3:60
+    '2':
+      chance: 25
+      cooldown: 5
+      conditions:
+        - '%souls on item% < 10 : %stop%'
+      effects:
+        - REMOVE_SOULS:10
+        - POTION:SPEED:4:60
+    '3':
+      chance: 26
+      cooldown: 5
+      conditions:
+        - '%souls on item% < 10 : %stop%'
+      effects:
+        - REMOVE_SOULS:10
+        - POTION:SPEED:5:60
+diploid:
+  display: '%group-color%✥ Diploid'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴍᴜʟᴛɪᴘʟʏ ᴍᴏʙ ᴅʀᴏᴘꜱ.
+    ᴄᴏꜱᴛꜱ 5 ꜱᴏᴜʟꜱ / ᴀᴄᴛɪᴠᴀᴛɪᴏɴ.
+  applies-to: Swords
+  type: KILL_MOB
+  group: FABLED
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      souls: 5
+      effects:
+        - MORE_DROPS:1
+    '2':
+      chance: 20
+      cooldown: 5
+      souls: 5
+      effects:
+        - MORE_DROPS:1
+    '3':
+      chance: 25
+      cooldown: 6
+      souls: 5
+      effects:
+        - MORE_DROPS:1
+    '4':
+      chance: 28
+      cooldown: 7
+      souls: 5
+      effects:
+        - MORE_DROPS:1
+    '5':
+      chance: 30
+      cooldown: 8
+      souls: 5
+      effects:
+        - MORE_DROPS:1
+multiplication:
+  display: '%group-color%✥ Multiplication'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴍᴜʟᴛɪᴘʟʏ ᴏʀᴇ ᴅʀᴏᴘꜱ.
+    ᴄᴏꜱᴛꜱ 5 ꜱᴏᴜʟꜱ / ᴀᴄᴛɪᴠᴀᴛɪᴏɴ.
+  applies-to: Pickaxe
+  type: MINING
+  group: FABLED
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      conditions:
+        - '%block type% contains ORE : %allow%'
+        - '%souls on item% > 4 : %allow%'
+      effects:
+        - MORE_DROPS:1
+        - 'REMOVE_SOULS:5'
+    '2':
+      chance: 20
+      cooldown: 5
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      conditions:
+        - '%block type% contains ORE : %allow%'
+        - '%souls on item% > 4 : %allow%'
+      effects:
+        - MORE_DROPS:1
+        - 'REMOVE_SOULS:5'
+    '3':
+      chance: 25
+      cooldown: 6
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      conditions:
+        - '%block type% contains ORE : %allow%'
+        - '%souls on item% > 4 : %allow%'
+      effects:
+        - MORE_DROPS:1
+        - 'REMOVE_SOULS:5'
+    '4':
+      chance: 28
+      cooldown: 7
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      conditions:
+        - '%block type% contains ORE : %allow%'
+        - '%souls on item% > 4 : %allow%'
+      effects:
+        - MORE_DROPS:1
+        - 'REMOVE_SOULS:5'
+    '5':
+      chance: 30
+      cooldown: 8
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      conditions:
+        - '%block type% contains ORE : %allow%'
+        - '%souls on item% > 4 : %allow%'
+      effects:
+        - MORE_DROPS:1
+        - 'REMOVE_SOULS:5'
+fuddle:
+  display: '%group-color%✥ Fuddle'
+  description: ᴅɪꜱᴏʀɢᴀɴɪᴢᴇ ᴏᴘᴘᴏɴᴇɴᴛ'ꜱ ʜᴏᴛʙᴀʀ.
+  applies-to: Swords
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 5
+      cooldown: 15
+      effects:
+        - SHUFFLE_HOTBAR @Victim
+    '2':
+      chance: 7
+      cooldown: 15
+      effects:
+        - SHUFFLE_HOTBAR @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - SHUFFLE_HOTBAR @Victim
+spiritmaster:
+  display: '%group-color%✥ Spiritmaster'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴇᴛ ᴍᴏʀᴇ ꜱᴏᴜʟꜱ
+    ꜰʀᴏᴍ ᴋɪʟʟɪɴɢ ᴘʟᴀʏᴇʀꜱ.
+  applies-to: Swords
+  type: KILL_PLAYER
+  group: FABLED
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 35
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '2':
+      chance: 45
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '3':
+      chance: 55
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+axeofspirits:
+  display: '%group-color%✥ Axe of Spirits'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴇᴛ ᴍᴏʀᴇ ꜱᴏᴜʟꜱ
+    ꜰʀᴏᴍ ᴋɪʟʟɪɴɢ ᴘʟᴀʏᴇʀꜱ.
+  applies-to: Axes
+  type: KILL_PLAYER
+  group: FABLED
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 45
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '2':
+      chance: 65
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '3':
+      chance: 75
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+soulminer:
+  display: '%group-color%✥ Soulminer'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴇᴛ ꜱᴏᴜʟꜱ ʙʏ ᴍɪɴɪɴɢ.
+  applies-to: Pickaxe
+  type: MINING
+  group: FABLED
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      chance: 5
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '2':
+      chance: 10
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '3':
+      chance: 15
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+soulgrind:
+  display: '%group-color%✥ Soulgrind'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɢᴇᴛ ꜱᴏᴜʟꜱ ʙʏ ᴋɪʟʟɪɴɢ ᴍᴏʙꜱ.
+  applies-to: Swords
+  type: KILL_MOB
+  group: FABLED
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '2':
+      chance: 60
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+    '3':
+      chance: 90
+      effects:
+        - ADD_SOULS:1
+        - PARTICLE:HEART:1:0
+deranged:
+  display: '%group-color%✥ Deranged'
+  description: ꜱᴛʀɪᴋᴇ ʟɪɢʜᴛɴɪɴɢ ᴀᴛ ɴᴇᴀʀʙʏ ᴘʟᴀʏᴇʀꜱ.
+  applies-to: Swords
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 5
+      cooldown: 10
+      effects:
+        - LIGHTNING @Aoe{radius=5,target=damageable}
+    '2':
+      chance: 8
+      cooldown: 12
+      effects:
+        - LIGHTNING @Aoe{radius=6,target=damageable}
+    '3':
+      chance: 12
+      cooldown: 14
+      effects:
+        - LIGHTNING @Aoe{radius=7,target=damageable}
+magnet:
+  display: '%group-color%✥ Magnet'
+  description: ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋ ᴘᴜʟʟꜱ ᴘʟᴀʏᴇʀꜱ ᴛᴏᴡᴀʀᴅꜱ ʏᴏᴜ.
+  applies-to: Swords
+  type: ATTACK
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      cooldown: 5
+      effects:
+        - PULL_CLOSER:1 @Victim
+    '2':
+      chance: 60
+      cooldown: 5
+      effects:
+        - PULL_CLOSER:2 @Victim
+    '3':
+      cooldown: 5
+      effects:
+        - PULL_CLOSER:3 @Victim
+divineblessing:
+  display: '%group-color%✥ Divine Blessing'
+  description:  |-
+    ʙᴇꜱᴛᴏᴡꜱ ʜᴏʟʏ ꜰᴀᴠᴏʀ, ɢʀᴀɴᴛɪɴɢ ᴛᴇᴍᴘᴏʀᴀʀʏ
+    ɪᴍᴍᴜɴɪᴛʏ ᴛᴏ ɴᴇɢᴀᴛɪᴠᴇ ᴇꜰꜰᴇᴄᴛꜱ ᴀɴᴅ ᴀ
+    ꜱᴜʀɢᴇ ᴏꜰ ʙᴇɴᴇꜰɪᴄɪᴀʟ ʙᴜꜰꜰꜱ
+  applies-to: 'Armor'
+  group: 'DIVINE'
+  type: 'DEFENSE'
+  applies:
+    - 'ALL_ARMOR'
+  settings:
+    showActionBar: true
+    disable-in-enchanter: true 
+  levels:
+    '1':
+      chance: 10
+      cooldown: 30
+      effects:
+        - 'POTION:Strength:0:15'
+        - 'POTION:Resistance:0:15'
+        - 'POTION:Invisibility:0:15'
+        - 'POTION:Regeneration:0:15'
+        - 'CURE:Weakness'
+        - 'CURE:Poison'
+        - 'CURE:Slowness'
+        - 'CURE:Blindness'
+    '2':
+      chance: 20
+      cooldown: 30
+      effects:
+        - 'POTION:Strength:0:15'
+        - 'POTION:Resistance:0:15'
+        - 'POTION:Invisibility:0:15'
+        - 'POTION:Regeneration:0:15'
+        - 'CURE:Weakness'
+        - 'CURE:Poison'
+        - 'CURE:Slowness'
+        - 'CURE:Blindness'
+    '3':
+      chance: 30
+      cooldown: 30
+      effects:
+        - 'POTION:Strength:0:15'
+        - 'POTION:Resistance:0:15'
+        - 'POTION:Invisibility:0:15'
+        - 'POTION:Regeneration:0:15'
+        - 'CURE:Weakness'
+        - 'CURE:Poison'
+        - 'CURE:Slowness'
+        - 'CURE:Blindness'
+    '4':
+      chance: 40
+      cooldown: 30
+      effects:
+        - 'POTION:Strength:0:15'
+        - 'POTION:Resistance:0:15'
+        - 'POTION:Invisibility:0:15'
+        - 'POTION:Regeneration:0:15'
+        - 'CURE:Weakness'
+        - 'CURE:Poison'
+        - 'CURE:Slowness'
+        - 'CURE:Blindness'
+    '5':
+      chance: 50
+      cooldown: 30
+      effects:
+        - 'POTION:Strength:1:15'
+        - 'POTION:Resistance:1:15'
+        - 'POTION:Invisibility:0:15'
+        - 'POTION:Regeneration:1:15'
+        - 'CURE:Weakness'
+        - 'CURE:Poison'
+        - 'CURE:Slowness'
+        - 'CURE:Blindness' 
+ambit:
+  display: '%group-color%✥ Ambit'
+  description:  |- 
+    ᴅᴀᴍᴀɢᴇꜱ ᴍᴏʙꜱ ᴡɪᴛʜɪɴ ᴀ ʀᴀᴅɪᴜꜱ\
+    ᴛʜᴀᴛ ɪɴᴄʀᴇᴀꜱᴇꜱ ᴡɪᴛʜ ᴛʜᴇ ʟᴇᴠᴇʟ ᴏꜰ ᴇɴᴄʜᴀɴᴛ.
+  applies-to: Swords, Axes
+  type: ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 4
+      cooldown: 8
+      effects:
+        - DO_HARM:<random number>1-2</random number> @Aoe{radius=7,target=mobs}
+    '2':
+      chance: 5
+      cooldown: 8
+      effects:
+        - DO_HARM:<random number>1-2</random number> @Aoe{radius=2,target=mobs}
+    '3':
+      chance: 6
+      cooldown: 9
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=3,target=mobs}
+    '4':
+      chance: 7
+      cooldown: 9
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=4,target=mobs}
+    '5':
+      chance: 9
+      cooldown: 10
+      effects:
+        - DO_HARM:<random number>2-3</random number> @Aoe{radius=5,target=mobs}
+    '6':
+      chance: 12
+      cooldown: 12
+      effects:
+        - DO_HARM:<random number>2-3</random number> @Aoe{radius=6,target=mobs}
+    '7':
+      chance: 15
+      cooldown: 14
+      effects:
+        - DO_HARM:<random number>2-3</random number> @Aoe{radius=7,target=mobs}
+arrowdeflect:
+  display: '%group-color%✥ Arrow Deflect'
+  description:  |- 
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴘʀᴇᴠᴇɴᴛ ᴇɴᴇᴍʏ 
+    ᴀʀʀᴏᴡ ꜰʀᴏᴍ ᴅᴇᴀʟɪɴɢ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Armor
+  type: DEFENSE_PROJECTILE
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 15
+      cooldown: 6
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 25
+      cooldown: 6
+      effects:
+        - CANCEL_EVENT
+    '3':
+      chance: 35
+      cooldown: 6
+      effects:
+        - CANCEL_EVENT
+    '4':
+      chance: 45
+      cooldown: 6
+      effects:
+        - CANCEL_EVENT
+arrowbreak:
+  display: '%group-color%✥ Arrow Break'
+  description:  |- 
+    ᴄʜᴀɴᴄᴇ ꜰᴏʀ ᴀʀʀᴏᴡꜱ ᴛᴏ ʙᴏᴜɴᴄᴇ ᴏꜰꜰ ʏᴏᴜ
+    ᴡʜɪʟᴇ ʜᴏʟᴅɪɴɢ ɪᴛᴇᴍ ᴡɪᴛʜ ᴛʜɪꜱ ᴇɴᴄʜᴀɴᴛ.
+  applies-to: Axe
+  type: DEFENSE_PROJECTILE
+  group: ULTIMATE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 8
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_ITEM_BREAK:2 @Victim
+    '2':
+      chance: 25
+      cooldown: 8
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_ITEM_BREAK:2 @Victim
+    '3':
+      chance: 35
+      cooldown: 8
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_ITEM_BREAK:2 @Victim
+    '4':
+      chance: 45
+      cooldown: 9
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_ITEM_BREAK:2 @Victim
+    '5':
+      chance: 55
+      cooldown: 9
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_ITEM_BREAK:2 @Victim
+    '6':
+      chance: 65
+      cooldown: 10
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_ITEM_BREAK:2 @Victim
+werewolf:
+  display: '%group-color%✥ Werewolf'
+  description:  |- 
+    ʜᴀᴠᴇ ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴘᴀᴡɴ ᴀ ᴡᴏʟꜰ ᴛʜᴀᴛ 
+    ꜰɪɢʜᴛꜱ ꜰᴏʀ ʏᴏᴜ ꜰᴏʀ ᴀ ꜱʜᴏʀᴛ ᴀᴍᴏᴜɴᴛ ᴏꜰ ᴛɪᴍᴇ.
+  applies-to: Swords
+  group: ULTIMATE
+  type: ATTACK_MOB
+  applies:
+  - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      cooldown: 10
+      effects:
+      - GUARD:wolf:&c&lWereWolf %attacker%
+    '2':
+      chance: 45
+      cooldown: 10
+      effects:
+      - GUARD:wolf:&c&lWereWolf %attacker%
+    '3':
+      chance: 75
+      cooldown: 10
+      effects:
+      - GUARD:wolf:&c&lWereWolf %attacker%
+wellfed:
+  display: '%group-color%✥ Wellfed'
+  description:  |- 
+    ʜᴀᴠᴇ ᴀ ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇɢᴀɪɴ ʏᴏᴜʀ 
+    ʜᴜɴɢᴇʀ ᴡʜɪʟꜱᴛ ɢʀɪɴᴅɪɴɢ.
+  applies-to: Swords
+  group: SIMPLE
+  type: ATTACK_MOB
+  applies:
+  - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 0
+      effects:
+      - ADD_FOOD:1
+    '2':
+      chance: 50
+      cooldown: 0
+      effects:
+      - ADD_FOOD:2
+    '3':
+      chance: 100
+      cooldown: 0
+      effects:
+      - ADD_FOOD:3   
+dasher:
+  display: '%group-color%✥ Dasher'
+  description: ʟᴀᴜɴᴄʜ ʏᴏᴜʀꜱᴇʟꜰ ʙʏ ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ.
+  applies-to: Boots
+  type: RIGHT_CLICK
+  settings:
+    showActionBar: true  
+  group: FABLED
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 100
+      cooldown: 20
+      effects:
+        - BOOST:FORWARD:5
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:0:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l20 SECONDS**
+    '2':
+      chance: 100
+      cooldown: 18
+      effects:
+        - BOOST:FORWARD:6
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:0:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l18 SECONDS**
+    '3':
+      chance: 100
+      cooldown: 17
+      effects:
+        - BOOST:FORWARD:7
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:0:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l17 SECONDS**
+    '4':
+      chance: 100
+      cooldown: 16
+      effects:
+        - BOOST:FORWARD:8
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:1:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l16 SECONDS**
+    '5':
+      chance: 100
+      cooldown: 15
+      effects:
+        - BOOST:FORWARD:9
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:1:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l15 SECONDS**
+    '6':
+      chance: 100
+      cooldown: 14
+      effects:
+        - BOOST:FORWARD:10
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:1:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l14 SECONDS**
+    '7':
+      chance: 100
+      cooldown: 13
+      effects:
+        - BOOST:FORWARD:12
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:1:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l13 SECONDS**
+    '8':
+      chance: 100
+      cooldown: 12
+      effects:
+        - BOOST:FORWARD:13
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:2:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l12 SECONDS**
+    '9':
+      chance: 100
+      cooldown: 11
+      effects:
+        - BOOST:FORWARD:15
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:2:10000
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l11 SECONDS**
+    '10': 
+      chance: 100
+      cooldown: 10
+      effects: 
+        - BOOST:FORWARD:20
+        - PARTICLE:GLOW:100:2
+        - POTION:JUMP:2:10000  
+        - MESSAGE:§7§l** YOU ARE ON §d§lDASHER§7§l COOLDOWN FOR §e§l10 SECONDS**
+frostbite:
+  display: '%group-color%✥ Frostbite'
+  description:  |- 
+    ᴀʀʀᴏᴡꜱ ꜱʟᴏᴡ ᴅᴏᴡɴ ᴇɴᴇᴍɪᴇꜱ ᴏɴ ʜɪᴛ, 
+    ᴀᴘᴘʟʏɪɴɢ ᴀ ꜰʀᴇᴇᴢɪɴɢ ᴇꜰꜰᴇᴄᴛ.
+  applies-to: Bow
+  type: SHOOT_MOB;SHOOT
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies: 
+    - BOW
+  levels:
+    '1':
+      chance: 50
+      cooldown: 120
+      effects:
+        - POTION:SLOW:2:80 @Victim
+    '2':
+      chance: 50
+      cooldown: 120
+      effects:
+        - POTION:SLOW:3:80 @Victim
+    '3':
+      chance: 50
+      cooldown: 120
+      effects:
+        - POTION:SLOW:4:80 @Victim 
+echoshot:
+  display: '%group-color%✥ Echo Shot'
+  description:  |- 
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ꜰɪʀᴇ ᴀ ꜱᴇᴄᴏɴᴅᴀʀʏ 
+    ɪɴᴠɪꜱɪʙʟᴇ ᴀʀʀᴏᴡ.
+  applies-to: Bow
+  type: SHOOT_MOB;SHOOT
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies: 
+    - BOW
+  levels: 
+    '1':
+      chance: 8
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+    '2':
+      chance: 13
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+    '3':
+      chance: 19
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim  
+    '4':
+      chance: 21
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+    '5':
+      chance: 25
+      cooldown: 15
+      effects:
+        - WAIT:20
+        - DO_HARM:%damage% @Victim
+        - BLOOD @Victim
+gravitationalpull:
+  display: '%group-color%✥ Gravitational Pull'
+  description:  |- 
+    ᴘᴜʟʟꜱ ᴛʜᴇ ᴛᴀʀɢᴇᴛ ᴄʟᴏꜱᴇʀ ᴛᴏ 
+    ᴛʜᴇ ꜱʜᴏᴏᴛᴇʀ ᴜᴘᴏɴ ʜɪᴛ.
+  applies-to: Bow
+  type: SHOOT_MOB;SHOOT
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies: 
+    - BOW
+  levels:
+    '1':
+      chance: 10
+      cooldown: 30
+      effects:
+        - 'PULL_CLOSER:2 %victim%'  
+    '2':
+      chance: 15
+      cooldown: 25
+      effects:
+        - 'PULL_CLOSER:3 %victim%'
+    '3':
+      chance: 20
+      cooldown: 20
+      effects:
+        - 'PULL_CLOSER:4 %victim%'
+arrowstorm:
+  display: '%group-color%✥ Arrow Storm'
+  description:  |- 
+    ꜱᴘᴀᴡɴꜱ ᴀᴅᴅɪᴛɪᴏɴᴀʟ ᴀʀʀᴏᴡꜱ 
+    ᴜᴘᴏɴ ʜɪᴛᴛɪɴɢ ᴀ ᴛᴀʀɢᴇᴛ.
+  applies-to: Bow
+  type: SHOOT_MOB;SHOOT
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies: 
+    - BOW
+  levels:
+    '1':
+      chance: 5
+      cooldown: 25
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '2':
+      chance: 10
+      cooldown: 25
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '3':
+      chance: 15
+      cooldown: 20
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '4':
+      chance: 20
+      cooldown: 20
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '5':
+      chance: 25
+      cooldown: 15
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '6':
+      chance: 25
+      cooldown: 15
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '7':
+      chance: 25
+      cooldown: 10
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+    '8':
+      chance: 25
+      cooldown: 10
+      effects:
+        - 'SPAWN_ARROWS:1 @Victim'
+vampirestouch:
+  display: '%group-color%✥ Vampires Touch'
+  description:  |- 
+    ꜱᴛᴇᴀʟꜱ ʜᴇᴀʟᴛʜ ꜰʀᴏᴍ ᴛʜᴇ ᴛᴀʀɢᴇᴛ 
+    ᴀɴᴅ ʜᴇᴀʟꜱ ᴛʜᴇ ꜱʜᴏᴏᴛᴇʀ.
+  applies-to: Bow
+  type: SHOOT_MOB;SHOOT
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies: 
+    - BOW
+  levels:
+    '1':
+      chance: 7
+      cooldown: 4
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>1-6</random number>
+    '2':
+      chance: 12
+      cooldown: 4
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>1-6</random number>
+    '3':
+      chance: 15
+      cooldown: 4
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>1-6</random number>
+stoneskin:
+  display: '%group-color%✥ Stone Skin'
+  description:  |- 
+    ʀᴇᴅᴜᴄᴇꜱ ᴅᴀᴍᴀɢᴇ ᴛᴀᴋᴇɴ ᴀɴᴅ 
+    ꜱʟᴏᴡꜱ ᴅᴏᴡɴ ᴀᴛᴛᴀᴄᴋᴇʀꜱ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: FABLED
+  applies:
+    - ALL_ARMOR  
+  levels:
+    '1':
+      chance: 7
+      cooldown: 60
+      effects:
+        - 'DECREASE_DAMAGE:2 @Victim'
+        - 'POTION:SLOWNESS:1:3 @Attacker' 
+    '2':
+      chance: 12
+      cooldown: 60
+      effects:
+        - 'DECREASE_DAMAGE:4 @Victim'
+        - 'POTION:SLOWNESS:2:3 @Attacker'
+    '3':
+      chance: 15
+      cooldown: 30
+      effects:
+        - 'DECREASE_DAMAGE:8 @Victim'
+        - 'POTION:SLOWNESS:3:3 @Attacker'
+    '4':
+      chance: 20
+      cooldown: 30
+      effects:
+        - 'DECREASE_DAMAGE:10 @Victim'
+        - 'POTION:SLOWNESS:3:3 @Attacker'
+berserkerrage:
+  display: '%group-color%✥ Berserker Rage'
+  description:  |- 
+    ɪɴᴄʀᴇᴀꜱᴇꜱ ᴅᴀᴍᴀɢᴇ ᴏᴜᴛᴘᴜᴛ ᴀɴᴅ ʀᴇᴅᴜᴄᴇꜱ 
+    ᴅᴀᴍᴀɢᴇ ᴛᴀᴋᴇɴ ᴡʜᴇɴ ʜᴇᴀʟᴛʜ ɪꜱ ʟᴏᴡ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB 
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR  
+  levels:
+    '1':
+      chance: 50
+      cooldown: 300
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:0:120 @Victim
+        - POTION:INCREASE_DAMAGE:0:120 @Victim
+    '2':
+      chance: 100
+      cooldown: 300
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:1:120 @Victim
+        - POTION:INCREASE_DAMAGE:1:120 @Victim
+    '3':
+      chance: 100
+      cooldown: 300
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:2:120 @Victim
+        - POTION:INCREASE_DAMAGE:2:120 @Victim
+celestialshield:
+  display: '%group-color%✥ Celestial Shield'
+  description:  |- 
+    ᴄʀᴇᴀᴛᴇꜱ ᴀ ᴛᴇᴍᴘᴏʀᴀʀʏ ꜱʜɪᴇʟᴅ 
+    ᴛʜᴀᴛ ᴀʙꜱᴏʀʙꜱ ᴅᴀᴍᴀɢᴇ ᴡʜᴇɴ ᴛʜᴇ 
+    ᴡᴇᴀʀᴇʀ ɪꜱ ᴀᴛᴛᴀᴄᴋᴇᴅ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB 
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies:
+    - ALL_ARMOR  
+  levels:
+    '1':
+      chance: 10
+      cooldown: 300 
+      effects: 
+        - NEGATE_DAMAGE:50 @Victim 
+    '2':
+      chance: 15
+      cooldown: 300 
+      effects: 
+        - NEGATE_DAMAGE:50 @Victim 
+    '3':
+      chance: 20
+      cooldown: 300 
+      effects: 
+        - NEGATE_DAMAGE:50 @Victim 
+    '4':
+      chance: 25
+      cooldown: 300 
+      effects: 
+        - NEGATE_DAMAGE:50 @Victim 
+
+drunk:
+  display: '%group-color%✥ Drunk%group-color%'
+  description: |-
+    ᴇqᴜɪᴘ ꜰᴏʀ ꜱᴛʀᴇɴɢᴛʜ
+    ᴀɴᴅ ᴍɪɴɪɴɢ ꜰᴀᴛɪɢᴜᴇ.
+  applies-to: Armor
+  type: EFFECT_STATIC
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+    - PAPER
+  levels:
+    '1':
+      effects:
+        - POTION:INCREASE_DAMAGE:0
+        - POTION:SLOW_DIGGING:2
+        - POTION:RESISTANCE:0
+    '2':
+      effects:
+        - POTION:INCREASE_DAMAGE:0
+        - POTION:SLOW_DIGGING:2
+        - POTION:RESISTANCE:0
+    '3':
+      effects:
+        - POTION:INCREASE_DAMAGE:1
+        - POTION:SLOW_DIGGING:2
+        - POTION:RESISTANCE:1
+    '4':
+      effects:
+        - POTION:INCREASE_DAMAGE:1
+        - POTION:SLOW_DIGGING:2
+        - POTION:RESISTANCE:1
+
+
+predators_curse:
+  display: '%group-color%✥ Predators Curse%group-color%'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ɢɪᴠᴇ ᴇɴᴇᴍɪᴇꜱ ᴍɪɴɪɴɢ ꜰᴀᴛɪɢᴜᴇ,
+    ᴀɴᴅ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ /ʙʟᴇꜱꜱᴇꜱ ʏᴏᴜ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+    - PAPER
+  levels:
+    '1':
+      chance: 12
+      cooldown: 8
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+        - CURE:SLOW @Victim
+        - CURE:CONFUSION @Victim
+        - CURE:BLINDNESS @Victim
+        - CURE:POISON @Victim
+        - CURE:WITHER @Victim
+        - CURE:HUNGER @Victim
+        - CURE:WEAKNESS @Victim
+        - CURE:SLOW_DIGGING @Victim
+    '2':
+      chance: 16
+      cooldown: 8
+      effects: 
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+        - CURE:SLOW @Victim
+        - CURE:CONFUSION @Victim
+        - CURE:BLINDNESS @Victim
+        - CURE:POISON @Victim
+        - CURE:WITHER @Victim
+        - CURE:HUNGER @Victim
+        - CURE:WEAKNESS @Victim
+        - CURE:SLOW_DIGGING @Victim
+    '3':
+      chance: 22
+      cooldown: 8
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+        - CURE:SLOW @Victim
+        - CURE:CONFUSION @Victim
+        - CURE:BLINDNESS @Victim
+        - CURE:POISON @Victim
+        - CURE:WITHER @Victim
+        - CURE:HUNGER @Victim
+        - CURE:WEAKNESS @Victim
+        - CURE:SLOW_DIGGING @Victim
+    '4':
+      chance: 36
+      cooldown: 8
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+        - CURE:SLOW @Victim
+        - CURE:CONFUSION @Victim
+        - CURE:BLINDNESS @Victim
+        - CURE:POISON @Victim
+        - CURE:WITHER @Victim
+        - CURE:HUNGER @Victim
+        - CURE:WEAKNESS @Victim
+        - CURE:SLOW_DIGGING @Victim
+    '5':
+      chance: 100
+      cooldown: 8
+      effects:
+        - POTION:SLOW_DIGGING:0:100 @Attacker
+        - CURE:SLOW @Victim
+        - CURE:CONFUSION @Victim
+        - CURE:BLINDNESS @Victim
+        - CURE:POISON @Victim
+        - CURE:WITHER @Victim
+        - CURE:HUNGER @Victim
+        - CURE:WEAKNESS @Victim
+        - CURE:SLOW_DIGGING @Victim
+
+nightowl:
+  display: '%group-color%✥ Night Owl'
+  description: ᴅᴇᴀʟ ᴍᴏʀᴇ ᴅᴀᴍᴀɢᴇ ᴛᴏ ᴍᴏʙꜱ ᴀᴛ ɴɪɢʜᴛ.
+  applies-to: Swords
+  type: ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 40
+      conditions:
+        - '%is night% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:25
+    '2':
+      chance: 60
+      conditions:
+        - '%is night% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:35
+    '3':
+      chance: 80
+      conditions:
+        - '%is night% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:45
+
+nightwalker:
+  display: '%group-color%✥ Nightwalker'
+  description: ꜰʀᴇᴇᴢᴇ ᴍᴏʙꜱ ᴀᴛ ɴɪɢʜᴛ.
+  applies-to: Swords
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 40
+      conditions:
+        - '%is night% = true : %allow%'
+      effects:
+        - POTION:SLOW:10:400 @Victim
+    '2':
+      chance: 70
+      conditions:
+        - '%is night% = true : %allow%'
+      effects:
+        - POTION:SLOW:10:400 @Victim
+    '3':
+      chance: 100
+      conditions:
+        - '%is night% = true : %allow%'
+      effects:
+        - POTION:SLOW:10:400 @Victim
+
+ravagers_fury:
+  display: '%group-color%✥ Ravagers Fury%group-color%'
+  description: |-
+    ɪɴᴄʀᴇᴀꜱᴇꜱ ᴛʜᴇ ᴅᴀᴍᴀɢᴇ ᴏꜰ ᴄʀɪᴛɪᴄᴀʟ ᴀᴛᴛᴀᴄᴋꜱ
+    ᴀɴᴅ ᴅᴇᴀʟꜱ ᴀɴ ᴇxᴛʀᴀ 5% ᴅᴀᴍᴀɢᴇ ᴛᴏ ᴇɴᴇᴍɪᴇꜱ.
+  applies-to: Axes
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies:
+    - ALL_AXE
+  levels: 
+    '1':
+      chance: 7
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:5
+    '2':
+      chance: 7
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:5
+    '3':
+      chance: 7
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:5
+    '4':
+      chance: 7
+      cooldown: 5
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:5
+    '5':
+      chance: 50
+      cooldown: 10
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:5
+
+guardians_resilience:
+  display: '%group-color%✥ Guardians Resilience%group-color%'
+  description: |-
+    ʀᴇᴅᴜᴄᴇꜱ ᴅᴀᴍᴀɢᴇ ᴛᴀᴋᴇɴ ʙʏ 5%. 
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+    - SHIELD
+    - PAPER
+  levels: 
+    '1':
+      chance: 100
+      cooldown: 20
+      effects:
+        - DECREASE_DAMAGE:5 @Attacker
+    '2':
+      chance: 100
+      cooldown: 20
+      effects:
+        - DECREASE_DAMAGE:5 @Attacker
+    '3':
+      chance: 100
+      cooldown: 20
+      effects:
+        - DECREASE_DAMAGE:5 @Attacker
+    '4':
+      chance: 100
+      cooldown: 20
+      effects:
+        - DECREASE_DAMAGE:5 @Attacker
+    '5':
+      chance: 100
+      cooldown: 20
+      effects:
+        - DECREASE_DAMAGE:5 @Attacker
+
+inferno_sentinels:
+  display: '%group-color%✥ Inferno Sentinels%group-color%'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇꜰʟᴇᴄᴛ ᴅᴀᴍᴀɢᴇ ʙᴀᴄᴋ
+    ᴏɴᴛᴏ ᴇɴᴇᴍɪᴇꜱ, ᴀɴᴅ ꜱᴘᴀᴡɴꜱ ɪɴꜰᴇʀɴᴏ
+    ꜱᴇɴᴛɪɴᴇʟꜱ ᴛᴏ ᴘʀᴏᴛᴇᴄᴛ ʏᴏᴜ.
+    &f
+    {#2196F3}ᴛɪᴇʀ 1&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}15% &7ꜱᴇᴄᴏɴᴅꜱ!
+    {#2196F3}ᴛɪᴇʀ 2&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}13% &7ꜱᴇᴄᴏɴᴅꜱ!
+    {#2196F3}ᴛɪᴇʀ 3&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}12% &7ꜱᴇᴄᴏɴᴅꜱ!
+    {#2196F3}ᴛɪᴇʀ 4&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}11% &7ꜱᴇᴄᴏɴᴅꜱ!
+    {#2196F3}ᴛɪᴇʀ 5&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}10% &7ꜱᴇᴄᴏɴᴅꜱ!
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+    removeable: false
+  group: DIVINE
+  applies:
+    - ALL_ARMOR 
+  levels: 
+    '1': 
+      chance: 3
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+        - GUARD:BLAZE:8:3:@Victim
+    '2': 
+      chance: 5
+      cooldown: 13
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+        - GUARD:BLAZE:8:3:@Victim
+    '3': 
+      chance: 6
+      cooldown: 12
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+        - GUARD:BLAZE:8:3:@Victim
+    '4': 
+      chance: 8
+      cooldown: 11
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+        - GUARD:BLAZE:8:4:@Victim
+    '5': 
+      chance: 10
+      cooldown: 10
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+        - GUARD:BLAZE:8:4:@Victim
+
+
+iceaspect:
+  display: '%group-color%✥ Ice Aspect'
+  description: |-
+    ᴀ ᴄʜᴀɴᴄᴇ ᴏꜰ ᴄᴀᴜꜱɪɴɢ ᴛʜᴇ ꜱʟᴏᴡɴᴇꜱꜱ
+    ᴇꜰꜰᴇᴄᴛ ᴏɴ ʏᴏᴜʀ ᴇɴᴇᴍʏ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 2
+      effects:
+        - POTION:SLOW:1:100 @Victim
+    '2':
+      chance: 23
+      cooldown: 2
+      effects:
+        - POTION:SLOW:1:100 @Victim
+    '3':
+      chance: 31
+      cooldown: 2
+      effects:
+        - POTION:SLOW:1:100 @Victim
+fumble:
+  display: '%group-color%✥ Fumble'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴇxᴘʟᴏᴅᴇ ᴇɴᴇᴍʏ
+    ᴡʜᴇɴ ʜɪᴛ ʙʏ ᴛʜᴇɪʀ ᴀʀʀᴏᴡꜱ.
+  applies-to: Chestplate
+  type: DEFENSE_PROJECTILE
+  group: LEGENDARY
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 10
+      cooldown: 8
+      effects:
+        - TNT:1 @Attacker
+        - PLAY_SOUND:ENCHANT_THORNS_HIT:1:1 @Victim
+    '2':
+      chance: 15
+      cooldown: 8
+      effects:
+        - TNT:1 @Attacker
+        - PLAY_SOUND:ENCHANT_THORNS_HIT:1:1 @Victim
+    '3':
+      chance: 25
+      cooldown: 8
+      effects:
+        - TNT:1 @Attacker
+        - PLAY_SOUND:ENCHANT_THORNS_HIT:1:1 @Victim
+restore:
+  display: '%group-color%✥ Restore'
+  description: |-
+    ᴜᴘᴏɴ ʙʀᴇᴀᴋɪɴɢ, ɪᴛᴇᴍ ʜᴀꜱ ᴀ ᴄʜᴀɴᴄᴇ
+    ᴛᴏ ʟᴏꜱᴇ ᴛʜɪꜱ ᴇɴᴄʜᴀɴᴛᴍᴇɴᴛ ᴀɴᴅ ʀᴇᴘᴀɪʀ
+    ʜᴀʟꜰ ᴏꜰ ɪᴛꜱ ᴅᴜʀᴀʙɪʟɪᴛʏ.
+  applies-to: Tools
+  type: ITEM_BREAK
+  group: FABLED
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 40
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>(%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+    '2':
+      chance: 60
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>(%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+    '3':
+      chance: 80
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>(%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+    '4':
+      chance: 100
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>(%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+
+lights_bounty:
+  display: '%group-color%✥ Lights Bounty%group-color%'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴀꜱꜱɪᴠᴇ
+    ᴀᴍᴏᴜɴᴛꜱ ᴏꜰ xᴘ ꜰʀᴏᴍ ᴏʀᴇꜱ.
+    &f
+    {#2196F3}ᴛɪᴇʀ 1&7 = {#2196F3}25% &7ᴄʜᴀɴᴄᴇ ᴛᴏ ᴏᴄᴄᴜʀ!
+    {#2196F3}ᴛɪᴇʀ 2&7 = {#2196F3}50% &7ᴄʜᴀɴᴄᴇ ᴛᴏ ᴏᴄᴄᴜʀ!
+    {#2196F3}ᴛɪᴇʀ 3&7 = {#2196F3}100% &7ᴄʜᴀɴᴄᴇ ᴛᴏ ᴏᴄᴄᴜʀ!
+  applies-to: Tools
+  type: MINING
+  settings:
+    showActionBar: true
+    removeable: false
+  group: DIVINE
+  applies:
+    - ALL_PICKAXE 
+  levels:
+    '1':
+      chance: 25
+      cooldown: 1
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>300-500</random number> @Block
+    '2':
+      chance: 50
+      cooldown: 1
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>300-500</random number> @Block
+    '3':
+      chance: 100
+      cooldown: 1
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>300-500</random number> @Block
+sunstrike:
+  display: '%group-color%✥ Sunstrike%group-color%'
+  description: |-
+    ʙᴏʟᴛ ᴏꜰ ꜱᴜɴʟɪɢʜᴛ ᴛʜᴀᴛ ꜱᴛʀɪᴋᴇꜱ ᴛʜᴇ
+    ᴛᴀʀɢᴇᴛ ᴀʀᴇᴀ, ᴅᴇᴀʟɪɴɢ ᴍᴀꜱꜱɪᴠᴇ ᴅᴀᴍᴀɢᴇ.
+    &f
+    {#2196F3}ᴛɪᴇʀ 1&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}20 &7ꜱᴇᴄᴏɴᴅꜱ!
+    {#2196F3}ᴛɪᴇʀ 2&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}15 &7ꜱᴇᴄᴏɴᴅꜱ!
+    {#2196F3}ᴛɪᴇʀ 3&7 = ᴄᴏᴏʟᴅᴏᴡɴ ɪꜱ {#2196F3}10 &7ꜱᴇᴄᴏɴᴅꜱ!
+  applies-to: Bow, Crossbow, Trident
+  type: ATTACK;ATTACK_MOB;SHOOT;SHOOT_MOB
+  settings:
+    showActionBar: true
+    removeable: false
+  group: DIVINE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 100
+      cooldown: 20
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - LIGHTNING @Victim 
+        - DO_HARM:<random number>6-8</random number> @Victim
+        - MESSAGE:§4You've been &eStruck! @Victim
+    '2':
+      chance: 100
+      cooldown: 15
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - LIGHTNING @Victim 
+        - DO_HARM:<random number>6-8</random number> @Victim
+        - MESSAGE:§4You've been &eStruck! @Victim
+    '3':
+      chance: 100
+      cooldown: 10
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - LIGHTNING @Victim 
+        - DO_HARM:<random number>6-8</random number> @Victim
+        - MESSAGE:§4You've been &eStruck! @Victim
+
+invis_cloak:
+  display: '%group-color%✥ Invis Cloak%group-color%'
+  description: |-
+    ᴍᴀᴋᴇꜱ ʏᴏᴜ ɪɴᴠɪꜱɪʙʟᴇ!   
+  applies-to: Chestplate 
+  type: EFFECT_STATIC 
+  settings:
+    showActionBar: true
+  group: LEGENDARY  
+  applies:
+    - ALL_CHESTPLATE 
+  levels:
+    '1':  
+      effects: 
+        - POTION:Invisibility:0:100
+
+
+plummet:
+  display: '%group-color%✥ Plummet'
+  description: |-
+    ᴅᴇᴀʟ ᴅᴀᴍᴀɢᴇ ᴛᴏ ɴᴇᴀʀʙʏ ᴍᴏʙꜱ
+    ᴡʜᴇɴ ᴛᴀᴋɪɴɢ ꜰᴀʟʟ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Boots
+  type: FALL_DAMAGE
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 40
+      effects:
+        - DO_HARM:2 @Aoe{radius=3,target=mobs}
+    '2':
+      chance: 80
+      effects:
+        - DO_HARM:3 @Aoe{radius=5,target=mobs}
+    '3':
+      effects:
+        - DO_HARM:5 @Aoe{radius=8,target=mobs}
+suspend:
+  display: '%group-color%✥ Suspend'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ᴄᴀᴜꜱᴇ ɴᴏ ᴋɴᴏᴄᴋʙᴀᴄᴋ ᴛᴏ ᴍᴏʙꜱ.
+  applies-to: Swords
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 40
+      effects:
+        - STOP_KNOCKBACK @Victim
+    '2':
+      chance: 80
+      effects:
+        - STOP_KNOCKBACK @Victim
+    '3':
+      effects:
+        - STOP_KNOCKBACK @Victim
+
+obliterate:
+  display: '%group-color%✥ Obliterate%group-color%'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ɪɴꜰʟɪᴄᴛ ᴋɴᴏᴄᴋʙᴀᴄᴋ ᴏɴ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  settings:
+    showActionBar: true
+  applies:
+  - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      cooldown: 12
+      effects:
+      - PULL_AWAY:1.0 @Victim
+    '2':
+      chance: 36
+      cooldown: 12
+      effects:
+      - PULL_AWAY:1.5 @Victim
+    '3':
+      chance: 42
+      cooldown: 12
+      effects:
+      - PULL_AWAY:2.0 @Victim
+    '4':
+      chance: 48
+      cooldown: 13
+      effects:
+      - PULL_AWAY:2.5 @Victim  
+
+
+treefeller:
+  display: '%group-color%✥ Treefeller%group-color%'
+  description: ᴄʜᴀɴᴄᴇ ᴛᴏ ʙʀᴇᴀᴋ ᴀ ᴛʀᴇᴇ ɪɴ ᴏɴᴇ ʜɪᴛ
+  applies-to: Axes
+  group: LEGENDARY
+  type: MINING
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 5
+      effects:
+        - BREAK_TREE @Block
+    '2':
+      chance: 50
+      cooldown: 5
+      effects:
+        - BREAK_TREE @Block
+    '3':
+      chance: 80
+      cooldown: 3
+      effects:
+        - BREAK_TREE @Block
+
+gardener:
+  display: '%group-color%✥ Gardener%group-color%'
+  description:  |-
+    ꜱᴛᴏᴘꜱ ʏᴏᴜ ꜰʀᴏᴍ ʜᴀʀᴠᴇꜱᴛɪɴɢ ᴄʀᴏᴘꜱ
+    ᴛʜᴀᴛ ᴀʀᴇɴᴛ ꜰᴜʟʟʏ ɢʀᴏᴡɴ ʏᴇᴛ. 
+  applies-to: Hoes
+  type: MINING
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%is crop% = false : %deny%'
+        - '%is fully grown% = false : %allow%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+ 
+green_thumb:
+  display: '%group-color%✥ Green Thumb%group-color%'
+  description:  |-
+    ʀᴇᴘʟᴀɴᴛꜱ ᴄʀᴏᴘꜱ ᴡʜᴇɴ ʏᴏᴜ ʙʀᴇᴀᴋ ᴛʜᴇᴍ.
+  applies-to: Hoes
+  type: MINING
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      chance: 10
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '2':
+      chance: 20
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '3':
+      chance: 30
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '4':
+      chance: 40
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '5':
+      chance: 50
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '6':
+      chance: 60
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '7':
+      chance: 70
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '8':
+      chance: 80
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '9':
+      chance: 90
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+    '10':
+      chance: 100
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+
+echolocation:
+  display: '%group-color%✥ Echolocation%group-color%'
+  description: ɢɪᴠᴇꜱ ᴘᴇʀᴍᴀɴᴇɴᴛ ɴɪɢʜᴛ ᴠɪꜱɪᴏɴ.
+  applies-to: Helmet
+  type: EFFECT_STATIC
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_HELMET
+    - PAPER
+  levels:
+    '1':
+      effects:
+        - POTION:NIGHT_VISION:0  
+
+
+clarity:
+  display: '%group-color%✥ Clarity%group-color%'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴄᴜʀᴇ ʙʟɪɴᴅɴᴇꜱꜱ ᴀɴᴅ
+    ɢᴀɪɴ ɴɪɢʜᴛ ᴠɪꜱɪᴏɴ ᴡʜᴇɴ ʜɪᴛ.
+  applies-to: Helmets
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  applies:
+    - ALL_HELMET
+    - PAPER
+  levels:
+    '1':
+      chance: 22
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:40 @Victim
+    '2':
+      chance: 32
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:60 @Victim
+    '3':
+      chance: 42
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:80 @Victim
+    '4':
+      chance: 52
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:80 @Victim
+    '5':
+      chance: 62
+      cooldown: 5
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:80 @Victim 
+ 
+
+decapitation:
+  display: '%group-color%✥ Decapitation%group-color%'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʜᴀᴠᴇ ᴏᴘᴘᴏɴᴇɴᴛꜱ
+    ʜᴇᴀᴅ ᴅʀᴏᴘ ᴏɴ ᴅᴇᴀᴛʜ.
+  applies-to: Swords, Axes
+  type: KILL_PLAYER
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '2':
+      chance: 20
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '3':
+      chance: 30
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '4':
+      chance: 40
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '5':
+      chance: 50
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '6':
+      chance: 60
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '7':
+      chance: 70
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '8':
+      chance: 80
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '9':
+      chance: 90
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+    '10':
+      chance: 100
+      cooldown: 1
+      effects:
+        - DROP_HEAD @Victim
+
+
+poison_dart:
+  display: '%group-color%✥ Poison Dart%group-color%'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ɪɴꜰʟɪᴄᴛɪɴɢ ʏᴏᴜʀ 
+    ᴛᴀʀɢᴇᴛ ᴡɪᴛʜ ᴘᴏɪꜱᴏɴ
+  applies-to: Bows
+  type: SHOOT;SHOOT_MOB
+  group: SIMPLE
+  settings:
+    showActionBar: true
+  applies:
+  - BOW 
+  levels:
+    '1':
+      chance: 1
+      cooldown: 5
+      effects:
+      - POTION:POISON:0:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '2':
+      chance: 2
+      cooldown: 5
+      effects:
+      - POTION:POISON:0:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '3':
+      chance: 3
+      cooldown: 5
+      effects:
+      - POTION:POISON:0:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '4':
+      chance: 4
+      cooldown: 5
+      effects:
+      - POTION:POISON:1:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '5':
+      chance: 5
+      cooldown: 5
+      effects:
+      - POTION:POISON:1:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '6':
+      chance: 6
+      cooldown: 5
+      effects:
+      - POTION:POISON:1:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '7':
+      chance: 7
+      cooldown: 5
+      effects:
+      - POTION:POISON:2:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '8':
+      chance: 8
+      cooldown: 5
+      effects:
+      - POTION:POISON:2:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '9':
+      chance: 9
+      cooldown: 5
+      effects:
+      - POTION:POISON2:2:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+    '10':
+      chance: 10
+      cooldown: 5
+      effects:
+      - POTION:POISON:3:80 @Victim
+      - MESSAGE:§a§l** POISONED ** @Victim
+
+
+inferno:
+  display: '%group-color%✥ Inferno'
+  description: ᴄʜᴀɴᴄᴇ ᴏꜰ ꜱᴇᴛᴛɪɴɢ ʏᴏᴜʀ ᴀᴛᴛᴀᴄᴋᴇʀ ᴀʙʟᴀᴢᴇ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: UNIQUE
+  settings:
+    showActionBar: true
+  applies:
+  - ALL_ARMOR
+  levels:
+    '1':
+      chance: 21
+      cooldown: 2
+      effects:
+      - BURN:2 @Attacker
+    '2':
+      chance: 32
+      cooldown: 2
+      effects:
+      - BURN:4 @Attacker
+    '3':
+      chance: 49
+      cooldown: 2
+      effects:
+      - BURN:6 @Attacker      
+
+enrage:
+  display: '%group-color%✥ Enrage'
+  description: ᴅᴇᴀʟ ᴍᴏʀᴇ ᴅᴀᴍᴀɢᴇ ᴏɴ ʟᴏᴡ ʜᴘ.
+  applies-to: Swords
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  settings:
+    showActionBar: true
+  applies:
+  - ALL_SWORD
+  levels:
+    '1':
+      chance: 21
+      cooldown: 5
+      conditions:
+      - '%attacker health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Victim
+    '2':
+      chance: 27
+      cooldown: 5
+      conditions:
+      - '%attacker health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Victim
+    '3':
+      chance: 33
+      cooldown: 5
+      conditions:
+      - '%attacker health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Victim
+    '4':
+      chance: 100
+      cooldown: 5
+      conditions:
+      - '%victim health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Victim
+
+execute:
+  display: '%group-color%✥ Execute'
+  description: |-
+    ᴅᴀᴍᴀɢᴇ ʙᴜꜰꜰ ᴡʜᴇɴ ʏᴏᴜʀ ᴛᴀʀɢᴇᴛ ɪꜱ ᴀᴛ
+    ʟᴏᴡ ʜᴘ.
+  applies-to: Swords
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  settings:
+    showActionBar: true
+  applies:
+  - ALL_SWORD
+  levels:
+    '1':
+      chance: 9
+      cooldown: 2
+      conditions:
+      - '%victim health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Attacker
+      - MESSAGE:§b§l** EXECUTE ** @Attacker
+    '2':
+      chance: 15
+      cooldown: 2
+      conditions:
+      - '%victim health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Attacker
+      - MESSAGE:§b§l** EXECUTE ** @Attacker
+    '3':
+      chance: 19
+      cooldown: 2
+      conditions:
+      - '%victim health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Attacker
+      - MESSAGE:§b§l** EXECUTE ** @Attacker
+    '4':
+      chance: 24
+      cooldown: 2
+      conditions:
+      - '%victim health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Attacker
+      - MESSAGE:§b§l** EXECUTE ** @Attacker
+    '5':
+      chance: 29
+      cooldown: 2
+      conditions:
+      - '%victim health% > 6 : %stop%'
+      effects:
+      - INCREASE_DAMAGE:<random number>10-50</random number> @Attacker
+      - MESSAGE:§b§l** EXECUTE ** @Attacker
+
+pummel:
+  display: '%group-color%✥ Pummel'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱʟᴏᴡ ɴᴇᴀʀʙʏ ᴇɴᴇᴍʏ
+    ᴘʟᴀʏᴇʀꜱ ꜰᴏʀ ᴀ ꜱʜᴏʀᴛ ᴘᴇʀɪᴏᴅ.
+  applies-to: Axe
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  settings:
+    showActionBar: true
+  applies:
+  - ALL_AXE
+  levels:
+    '1':
+      chance: 17
+      cooldown: 4
+      effects:
+      - POTION:SLOW:0:100 @Victim
+      - MESSAGE:§b§l** PUMMEL ** @Victim
+    '2':
+      chance: 24
+      cooldown: 4
+      effects:
+      - POTION:SLOW:1:100 @Victim
+      - MESSAGE:§b§l** PUMMEL ** @Victim
+    '3':
+      chance: 31
+      cooldown: 4
+      effects:
+      - POTION:SLOW:2:100 @Victim
+      - MESSAGE:§b§l** PUMMEL ** @Victim
+
+maneuver:
+  display: '%group-color%✥ Maneuver'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴏꜰ ᴅᴏᴅɢɪɴɢ ᴀɴ ᴀᴛᴛᴀᴄᴋ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: SIMPLE
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_ARMOR
+    - PAPER
+  levels:
+    '1':
+      chance: 7
+      cooldown: 8 
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '2':
+      chance: 12
+      cooldown: 8 
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '3':
+      chance: 16
+      cooldown: 8 
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+
+crouch:
+  display: '%group-color%✥ Crouch'
+  description: ᴛᴀᴋᴇ ʟᴇꜱꜱ ᴅᴀᴍᴀɢᴇ ᴡʜɪʟᴇ ꜱɴᴇᴀᴋɪɴɢ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB 
+  group: UNIQUE
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_ARMOR
+    - PAPER
+  levels:
+    '1':
+      chance: 3
+      cooldown: 5
+      conditions:
+        - '%victim is sneaking% = true : %allow%'
+      effects: 
+        - DECREASE_DAMAGE:5 @Attacker
+    '2':
+      chance: 7
+      cooldown: 5
+      conditions:
+        - '%victim is sneaking% = true : %continue%'
+      effects:
+        - DECREASE_DAMAGE:10 @Attacker
+    '3':
+      chance: 15
+      cooldown: 5
+      conditions:
+        - '%victim is sneaking% = true : %allow%'
+      effects:
+        - DECREASE_DAMAGE:15 @Attacker
+
+unknown:
+  display: '%group-color%✥ Unknown'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʙᴇᴄᴏᴍᴇ ɪɴᴠɪꜱɪʙʟᴇ
+    ᴡʜᴇɴ ʜɪᴛ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_ARMOR
+    - PAPER
+  levels:
+    '1':
+      chance: 5
+      cooldown: 20 
+      effects:
+        - POTION:INVISIBILITY:2:60 @Victim
+    '2':
+      chance: 10
+      cooldown: 20 
+      effects:
+        - POTION:INVISIBILITY:2:60 @Victim
+    '3':
+      chance: 12
+      cooldown: 18 
+      effects:
+        - POTION:INVISIBILITY:2:60 @Victim
+
+
+fast_swimmer:
+  display: '%group-color%✥ Fast Swimmer'
+  description: ɪɴᴄʀᴇᴀꜱᴇꜱ ᴜɴᴅᴇʀᴡᴀᴛᴇʀ ᴍᴏᴠᴇᴍᴇɴᴛ ꜱᴘᴇᴇᴅ.
+  applies-to: Boots
+  type: EFFECT_STATIC
+  group: ELITE 
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1': 
+      effects:
+        - POTION:DOLPHINS_GRACE:0:100
+    '2': 
+      effects:
+        - POTION:DOLPHINS_GRACE:0:100
+    '3':  
+      effects:
+        - POTION:DOLPHINS_GRACE:0:100
+
+electrocution:
+  display: '%group-color%✥ Electrocution'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ꜱᴇɴᴅ ʙᴏʟᴛꜱ ᴏꜰ ᴇʟᴇᴄᴛʀɪᴄɪᴛʏ 
+    ᴛʜʀᴏᴜɢʜ ʏᴏᴜʀ ᴏᴘᴘᴏɴᴇɴᴛꜱ.
+  applies-to: Swords, Axes
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 10
+      effects:
+        - LIGHTNING @Aoe{radius=5,target=damageable}
+        - DO_HARM:<random number>1-2</random number> @Victim 
+    '2':
+      chance: 8
+      cooldown: 12
+      effects:
+        - LIGHTNING @Aoe{radius=6,target=damageable}
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '3':
+      chance: 12
+      cooldown: 14
+      effects:
+        - LIGHTNING @Aoe{radius=7,target=damageable}
+        - DO_HARM:<random number>1-4</random number> @Victim
+
+
+painkiller:
+  display: '%group-color%✥ Painkiller'
+  description: |-
+    ɢᴀɪɴ ʀᴇꜱɪꜱᴛᴀɴᴄᴇ ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ᴡʜᴇɴ ᴏɴ ʟᴏᴡ ʜᴘ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB 
+  settings:
+    showActionBar: true
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+    - PAPER  
+  levels:
+    '1':
+      chance: 25
+      cooldown: 60
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:0:120 @Victim 
+        - POTION:ABSORPTION:4:120 @Victim 
+    '2':
+      chance: 50
+      cooldown: 60
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:1:120 @Victim 
+        - POTION:ABSORPTION:4:120 @Victim 
+    '3':
+      chance: 75
+      cooldown: 60
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:2:120 @Victim 
+        - POTION:ABSORPTION:4:120 @Victim 
+    '4':
+      chance: 100
+      cooldown: 50
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - POTION:DAMAGE_RESISTANCE:2:120 @Victim 
+        - POTION:ABSORPTION:4:120 @Victim 
+
+rejuvenate:
+  display: '%group-color%✥ Rejuvenate'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ʀᴇɢᴀɪɴ ᴅᴜʀᴀʙɪʟɪᴛʏ ᴏɴ ʏᴏᴜʀ ᴀʀᴍᴏʀ.
+  applies-to: Axes
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 12
+      cooldown: 5
+      effects:
+        - ADD_DURABILITY_ARMOR:1
+    '2':
+      chance: 15
+      cooldown: 4
+      effects:
+        - ADD_DURABILITY_ARMOR:2
+    '3':
+      chance: 20
+      cooldown: 4
+      effects:
+        - ADD_DURABILITY_ARMOR:3
+
+
+weakness:
+  display: '%group-color%✥ Weakness'
+  description: |-
+    ᴄʜᴀɴᴄᴇ ᴛᴏ ᴍᴀʀᴋ ᴀ ᴘʟᴀʏᴇʀ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ɪɴᴄʀᴇᴀꜱᴇᴅ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Axes
+  type: ATTACK
+  group: FABLED
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 12
+      cooldown: 5
+      effects:
+        - INCREASE_DAMAGE:10
+        - MESSAGE:§6§l** YOU ARE TARGETING &e&l%victim name%&6&l ** @Attacker 
+    '2':
+      chance: 15
+      cooldown: 5
+      effects:
+        - INCREASE_DAMAGE:10
+        - MESSAGE:§6§l** YOU ARE TARGETING &e&l%victim name%&6&l ** @Attacker 
+    '3':
+      chance: 15
+      cooldown: 5
+      effects:
+        - INCREASE_DAMAGE:15
+        - MESSAGE:§6§l** YOU ARE TARGETING &e&l%victim name%&6&l ** @Attacker 
+    '4':
+      chance: 17
+      cooldown: 5
+      effects:
+        - INCREASE_DAMAGE:15
+        - MESSAGE:§6§l** YOU ARE TARGETING &e&l%victim name%&6&l ** @Attacker 
+    '5':
+      chance: 17
+      cooldown: 5
+      effects:
+        - INCREASE_DAMAGE:20
+        - MESSAGE:§6§l** YOU ARE TARGETING &e&l%victim name%&6&l ** @Attacker 
+    '6':
+      chance: 20
+      cooldown: 5
+      effects:
+        - INCREASE_DAMAGE:20
+        - MESSAGE:§6§l** YOU ARE TARGETING &e&l%victim name%&6&l ** @Attacker 
+
+enlighted:
+  display: '%group-color%✥ Enlighted'
+  description: ᴄᴀɴ ʜᴇᴀʟ ʜᴇᴀʀᴛꜱ ᴡʜɪʟᴇ ᴛᴀᴋɪɴɢ ᴅᴀᴍᴀɢᴇ.
+  applies-to: Armor
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  settings:
+    showActionBar: true
+  applies:
+  - ALL_ARMOR
+  levels:
+    '1':
+      chance: 6
+      cooldown: 10
+      effects:
+      - ADD_HEALTH:<random number>1-9</random number> @Victim
+    '2':
+      chance: 9
+      cooldown: 10
+      effects:
+      - ADD_HEALTH:<random number>1-9</random number> @Victim
+    '3':
+      chance: 12
+      cooldown: 10
+      effects:
+      - ADD_HEALTH:<random number>1-9</random number> @Victim 
